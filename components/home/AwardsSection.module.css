@@ -1,5 +1,5 @@
 .section {
-  background: var(--section-dark-bg);
+  background: var(--section-bg, #ffffff);
   padding: 100px 0;
   border-bottom: 1px solid var(--border-color);
 }
@@ -7,23 +7,8 @@
 .band {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--card-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Gold hairline across the top of the band */
-.band::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--amber), transparent);
+  gap: 28px;
+  margin-top: 56px;
 }
 
 .award {
@@ -31,68 +16,166 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 48px 28px 44px;
-  transition: background 0.3s;
+  padding: 16px 12px;
+  perspective: 900px;
+  cursor: pointer;
 }
 
-.award + .award {
-  border-left: 1px solid var(--border-color);
-}
-
-.award:hover {
-  background: var(--amber-muted);
-}
-
-.medal {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
+/* 3D Emblem Stage */
+.emblemWrapper {
+  position: relative;
+  width: 215px;
+  height: 208px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--amber);
-  background: var(--amber-muted);
-  border: 1px solid var(--amber);
-  box-shadow: 0 0 0 6px var(--card-color), 0 0 0 7px var(--border-color);
-  margin-bottom: 28px;
-  transition: transform 0.3s;
+  margin-bottom: 24px;
+  transform-style: preserve-3d;
 }
 
-.award:hover .medal {
-  transform: scale(1.06);
+/* Layer 1: මැද ඇති රන්වන් වෘත්තාකාර රේඛා දෙක */
+.outerCircle {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 2px solid #d49b22;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  margin-top: -6px;
+}
+
+.innerCircle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 140, 24, 0.75);
+}
+
+/* Layer 2: 3D Gold Laurel Wreath */
+.wreathImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 14px rgba(92, 58, 4, 0.24));
+}
+
+/* Layer 3: Sharp Icon & Year */
+.floatingContent {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: -6px;
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon {
+  color: #b87b0e;
 }
 
 .year {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  color: var(--amber);
-  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  color: #a86e08;
+  line-height: 1;
 }
 
 .title {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
-  color: var(--heading-color);
-  margin-bottom: 10px;
+  color: var(--heading-color, #0b2239);
+  margin-bottom: 8px;
+  max-width: 210px;
+  transition: color 0.3s ease;
+}
+
+.award:hover .title {
+  color: var(--amber, #b57b0e);
 }
 
 .issuer {
   font-size: 0.875rem;
-  color: var(--muted-fg);
+  font-weight: 500;
+  color: var(--muted-fg, #52606d);
 }
 
 @media (max-width: 1024px) {
-  .band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .award:nth-child(odd) { border-left: none; }
-  .award:nth-child(n + 3) { border-top: 1px solid var(--border-color); }
+  .band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 24px;
+  }
 }
 
+/* Mobile View Settings */
 @media (max-width: 560px) {
-  .band { grid-template-columns: 1fr; }
-  .award + .award { border-left: none; border-top: 1px solid var(--border-color); }
-  .award { padding: 36px 24px; }
+  .section {
+    padding: 64px 0;
+  }
+
+  .band {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .award {
+    padding: 8px;
+  }
+
+  .emblemWrapper {
+    width: 160px;
+    height: 155px;
+    margin-bottom: 16px;
+  }
+
+  .outerCircle {
+    width: 88px;
+    height: 88px;
+    border-width: 1.5px;
+    padding: 3.5px;
+    margin-top: -4px;
+  }
+
+  .floatingContent {
+    gap: 5px;
+    margin-top: -4px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .year {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+
+  /* ඔයා ඉල්ලපු Mobile Font Sizes */
+  .title {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    max-width: 190px;
+  }
+
+  .issuer {
+    font-size: 0.85rem;
+  }
 }

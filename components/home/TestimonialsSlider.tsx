@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote, Users, Briefcase } from "lucide-react";
+import SectionHeader from "@/components/shared/SectionHeader";
 import { TESTIMONIALS } from "@/lib/data";
 import PlaceholderImage from "@/components/shared/PlaceholderImage";
 import content from "@/data/pages/home/testimonials.json";
@@ -19,11 +20,6 @@ export default function TestimonialsSlider() {
   const frame = useRef<number>();
 
   const filtered = TESTIMONIALS.filter((t) => t.type === activeTab);
-
-  // Title එකේ අන්තිම වචන 2 Gold color කරන්න
-  const titleWords = content.title.trim().split(" ");
-  const goldTitlePart = titleWords.slice(-2).join(" ");
-  const navyTitlePart = titleWords.slice(0, -2).join(" ");
 
   const goTo = useCallback((i: number, smooth = true) => {
     const track = trackRef.current;
@@ -76,26 +72,13 @@ export default function TestimonialsSlider() {
     <section className={`section ${styles.section}`}>
       <div className="container">
         <div className={styles.header}>
-          {/* Eyebrow Label with Gold Lines */}
-          <div className={styles.eyebrow}>
-            <span className={styles.eyebrowLine} />
-            <span>{content.label}</span>
-            <span className={styles.eyebrowLine} />
-          </div>
+              <SectionHeader
+            label={content.label}
+            title={content.title}
+            center
+          />
 
-          {/* Two-tone Title */}
-          <h2 className={styles.mainTitle}>
-            {navyTitlePart}{" "}
-            <span className={styles.goldHighlight}>{goldTitlePart}</span>
-          </h2>
-
-          {/* Subtitle */}
-          <p className={styles.subtitle}>
-            {(content as { subtitle?: string }).subtitle ??
-              "Real stories. Real people. Their success is our motivation."}
-          </p>
-
-          {/* Pill Tabs with Icons */}
+          
           <div className={styles.tabs} role="tablist">
             {content.tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
