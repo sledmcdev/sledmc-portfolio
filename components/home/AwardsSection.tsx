@@ -43,11 +43,9 @@ function AwardCard3D({
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  // 3D Tilt කෝණය
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [20, -20]);
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-20, 20]);
 
-  // 2D Parallax movement (translateZ වෙනුවට x/y භාවිතා කරන නිසා Icon/Year blur වෙන්නේ නැත)
   const wreathX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
   const wreathY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
 
@@ -89,7 +87,7 @@ function AwardCard3D({
         }}
         className={styles.emblemWrapper}
       >
-        {/* Layer 1: මැද ඇති රන්වන් වෘත්තාකාර රේඛා දෙක */}
+        {/* Layer 1: Inner Gold Rings */}
         <div className={styles.outerCircle}>
           <div className={styles.innerCircle} />
         </div>
@@ -103,7 +101,7 @@ function AwardCard3D({
           className={styles.wreathImg}
         />
 
-        {/* Layer 3: Sharp & Larger Icon + Year (Shine/Glare ඉවත් කර ඇත) */}
+        {/* Layer 3: Icon & Year */}
         <motion.div
           style={{ x: iconX, y: iconY }}
           className={styles.floatingContent}

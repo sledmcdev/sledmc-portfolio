@@ -34,7 +34,7 @@
   transform-style: preserve-3d;
 }
 
-/* Layer 1: මැද ඇති රන්වන් වෘත්තාකාර රේඛා දෙක (Light & Dark Mode Adaptive) */
+/* Layer 1: Inner Gold Rings */
 .outerCircle {
   position: relative;
   width: 118px;
@@ -68,7 +68,7 @@
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.32));
 }
 
-/* Layer 3: Sharp Icon & Year */
+/* Layer 3: Icon & Year */
 .floatingContent {
   position: absolute;
   display: flex;
