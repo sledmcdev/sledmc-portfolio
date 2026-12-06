@@ -1,7 +1,8 @@
 .section {
-  background: var(--section-bg, #ffffff);
+  background: var(--section-dark-bg, var(--section-bg, #ffffff));
   padding: 100px 0;
   border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .band {
@@ -33,14 +34,14 @@
   transform-style: preserve-3d;
 }
 
-/* Layer 1: මැද ඇති රන්වන් වෘත්තාකාර රේඛා දෙක */
+/* Layer 1: මැද ඇති රන්වන් වෘත්තාකාර රේඛා දෙක (Light & Dark Mode Adaptive) */
 .outerCircle {
   position: relative;
   width: 118px;
   height: 118px;
   border-radius: 50%;
-  border: 2px solid #d49b22;
-  background: transparent;
+  border: 2px solid var(--amber, #d49b22);
+  background: color-mix(in srgb, var(--amber, #d49b22) 6%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +53,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1px solid rgba(196, 140, 24, 0.75);
+  border: 1px solid color-mix(in srgb, var(--amber, #d49b22) 65%, transparent);
 }
 
 /* Layer 2: 3D Gold Laurel Wreath */
@@ -64,7 +65,7 @@
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 10px 14px rgba(92, 58, 4, 0.24));
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.32));
 }
 
 /* Layer 3: Sharp Icon & Year */
@@ -81,7 +82,7 @@
 }
 
 .icon {
-  color: #b87b0e;
+  color: var(--amber, #d49b22);
 }
 
 .year {
@@ -90,7 +91,7 @@
   font-weight: 800;
   letter-spacing: 0.25em;
   padding-left: 0.25em;
-  color: #a86e08;
+  color: var(--amber, #d49b22);
   line-height: 1;
 }
 
@@ -99,20 +100,20 @@
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: var(--heading-color, #0b2239);
+  color: var(--heading-color);
   margin-bottom: 8px;
   max-width: 210px;
   transition: color 0.3s ease;
 }
 
 .award:hover .title {
-  color: var(--amber, #b57b0e);
+  color: var(--amber, #d49b22);
 }
 
 .issuer {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--muted-fg, #52606d);
+  color: var(--muted-fg);
 }
 
 @media (max-width: 1024px) {
@@ -168,7 +169,6 @@
     padding-left: 0.2em;
   }
 
-  /* ඔයා ඉල්ලපු Mobile Font Sizes */
   .title {
     font-size: 1.1rem;
     margin-bottom: 5px;
