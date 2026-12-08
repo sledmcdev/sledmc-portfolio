@@ -1,86 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useRef, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import LionMotif from "@/components/shared/LionMotif";
 import { COMPANY } from "@/lib/data";
 import content from "@/data/pages/home/hero.json";
 import styles from "./HeroSection.module.css";
-
-type SectorButton = (typeof content.sectorButtons)[number];
-
-const MotionLink = motion.create(Link);
-
-/** Cover-image card that tilts toward the pointer, with image, text and arrow on separate depth layers. */
-function SectorCard({ btn }: { btn: SectorButton }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  // Pointer position across the card, -0.5 .. 0.5 on each axis
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const spring = { stiffness: 220, damping: 18, mass: 0.6 };
-  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [10, -10]), spring);
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-12, 12]), spring);
-  const glare = useTransform(
-    [px, py],
-    ([x, y]: number[]) =>
-      `radial-gradient(circle at ${(x + 0.5) * 100}% ${(y + 0.5) * 100}%, rgba(255,255,255,0.28), transparent 55%)`
-  );
-
-  const handleMove = (e: PointerEvent<HTMLAnchorElement>) => {
-    if (reduceMotion || e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => {
-    px.set(0);
-    py.set(0);
-  };
-
-  return (
-    <div className={styles.sectorStage}>
-      <MotionLink
-        ref={ref}
-        href={btn.href}
-        className={styles.sectorButton}
-        onPointerMove={handleMove}
-        onPointerLeave={reset}
-        onBlur={reset}
-        style={reduceMotion ? undefined : { rotateX, rotateY }}
-      >
-        <span className={styles.sectorArt}>
-          <Image
-            src={btn.image}
-            alt={btn.imageAlt}
-            fill
-            priority
-            sizes="(max-width: 600px) 50vw, (max-width: 1024px) 300px, 280px"
-            style={{ objectFit: "cover", objectPosition: btn.imagePosition }}
-          />
-          <span className={styles.sectorArtShade} aria-hidden="true" />
-        </span>
-        <span className={styles.sectorText}>
-          <span className={styles.sectorLabel}>{btn.label}</span>
-          <span className={styles.sectorDesc}>{btn.description}</span>
-        </span>
-        <span className={styles.sectorArrow} aria-hidden="true">
-          <ArrowUpRight size={18} />
-        </span>
-        {!reduceMotion && (
-          <motion.span
-            className={styles.sectorGlare}
-            aria-hidden="true"
-            style={{ background: glare }}
-          />
-        )}
-      </MotionLink>
-    </div>
-  );
-}
 
 export default function HeroSection() {
   return (
@@ -147,15 +73,19 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Sector buttons: Candidates / Partners */}
+
+        {/* Dual CTA: Candidates / Partners, on the right */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className={styles.sectorButtons}
+          className={styles.ctas}
         >
-          {content.sectorButtons.map((btn) => (
-            <SectorCard key={btn.id} btn={btn} />
+          {content.ctas.map((cta) => (
+            <Link key={cta.href} href={cta.href} className={`btn btn-${cta.variant} btn-lg ${styles.ctaButton}`}>
+              <span>{cta.label}</span>
+              <ArrowUpRight size={18} />
+            </Link>
           ))}
         </motion.div>
       </div>

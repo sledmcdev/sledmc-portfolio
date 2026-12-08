@@ -6,25 +6,9 @@
     "highlight": "elite talent",
     "after": " with visionary organizations."
   },
-  "sectorButtons": [
-    {
-      "id": "candidates",
-      "label": "Candidates",
-      "description": "Find jobs, training & career pathways",
-      "href": "/candidates",
-      "image": "/images/home/sectors/candidates.jpg",
-      "imageAlt": "Smiling young professional ready for her next career move",
-      "imagePosition": "72% 30%"
-    },
-    {
-      "id": "partners",
-      "label": "Partners (Employers)",
-      "description": "Hire skilled, job-ready talent",
-      "href": "/clients",
-      "image": "/images/home/sectors/partners.jpg",
-      "imageAlt": "Business leader holding a tablet with his team in the background",
-      "imagePosition": "70% 25%"
-    }
+  "ctas": [
+    { "label": "Candidates", "href": "/candidates", "variant": "primary" },
+    { "label": "Partners (Employers)", "href": "/clients", "variant": "primary" }
   ],
   "quickStats": [
     {
