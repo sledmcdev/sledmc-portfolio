@@ -29,3 +29,26 @@ test("rejects malformed types and arrays without a shape template", () => {
   assert.throws(() => parseTreeEditor([t("enabled", [p("yes")])], { enabled: false }), /expected "true" or "false"/);
   assert.throws(() => parseTreeEditor([t("items", [b("new")])], { items: [] }), /cannot infer the item structure/);
 });
+
+test("accepts Notion expandable heading blocks as object fields", () => {
+  const heading = (name, value) => ({
+    type: "heading_2",
+    heading_2: { rich_text: rt(name), is_toggleable: true },
+    editorChildren: [p(value)],
+  });
+  assert.deepEqual(parseTreeEditor([
+    heading("name", "Updated"),
+    heading("enabled", "true"),
+  ], { name: "Old", enabled: false }), { name: "Updated", enabled: true });
+});
+
+test("accepts nested expandable heading blocks", () => {
+  const heading = (name, children) => ({
+    type: "heading_3",
+    heading_3: { rich_text: rt(name), is_toggleable: true },
+    editorChildren: children,
+  });
+  assert.deepEqual(parseTreeEditor([
+    heading("profile", [heading("role", [p("Lead")])]),
+  ], { profile: { role: "Old" } }), { profile: { role: "Lead" } });
+});
