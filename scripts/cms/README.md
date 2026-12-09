@@ -1,47 +1,43 @@
-# Notion CMS sync
+# Notion CMS publishing
 
-The SLEDMC CMS is managed in the Notion workspace under **SLEDMC-CMS**. GitHub remains the production JSON source consumed by the existing React site; this workflow publishes approved Notion edits into the exact existing JSON paths.
+The **SLEDMC-CMS** Notion workspace is the editing interface for the website. The **Sync Notion CMS** GitHub Actions workflow is the single publisher for all supported content sources. It runs manually or hourly, validates all sources, updates the existing website JSON files, and creates one Git commit for all changed content. Vercel deploys from the connected Git branch after that push.
 
-## Notion data sources
+## Publishing rules
 
-- **CMS JSON Documents** (`collection://431c499e-89f8-8113-8a71-000bb999bdba`): canonical full-file content for the website's JSON documents under `data/collections/`, `data/pages/`, and `data/site/`.
-- **Testamonials**: structured database synced by the testimonials adapter to `data/collections/testimonials.json`.
+- Only rows whose **Status** is exactly **Published** are exported.
+- Draft, empty, or missing Status values are not published.
+- Existing live JSON is retained when a source has no Published rows, preventing an empty or misconfigured database from wiping the website.
+- A non-empty source exports only its Published rows. Changing a record to Draft removes it from the next non-empty structured export.
+- JSON Documents keep their existing full-file JSON contract. The structured Founder Profile and Testamonials databases keep their existing field-to-JSON contracts.
+- All sources are read and validated before any output file is written. Invalid JSON, duplicate IDs/paths, missing required fields, or an API/permission error fails the job before commit.
 
-The two Notion sources remain separate because the CMS JSON Documents database stores whole JSON files, while Testamonials has individual editable fields for each testimonial. They are now run through one unified sync entry point and one GitHub Actions workflow.
+## Connected Notion sources
 
-Each CMS JSON Documents row represents one repository JSON file. The `Source File` property must be a path under `data/collections/`, `data/pages/`, or `data/site/`. JSON is stored in `Content Part 1` through `Content Part 4` in order. Set `Status` to `Published` to publish it; Draft rows are ignored. `Content Type` must match the parsed JSON top-level type. The path `data/collections/testimonials.json` is reserved for the structured testimonials database and must not be duplicated in CMS JSON Documents.
+- **CMS JSON Documents** — `collection://431c499e-89f8-8113-8a71-000bb999bdba`; each row represents a full JSON file under `data/collections/`, `data/pages/`, or `data/site/`. JSON text is concatenated from Content Part 1–4. Content Type must match the parsed top-level type.
+- **Founder Profile** — `collection://431c499e-89f8-81a7-8887-000b9de82956`; one Published row maps Name, Designation, Message, and Philosophy to `data/collections/founder.json`.
+- **Testamonials** — `collection://431c499e-89f8-80f5-b5c0-000bf21fb61b`; Published rows map ID, Photo, Type, Name, Position, Company, and Testimonial to `data/collections/testimonials.json`.
 
-The importer preserves existing JSON structure and local asset paths. Do not put secrets in CMS content.
+The Founder Profile and Testamonials structured databases now have a **Status** select property with **Draft** and **Published** options. Existing records were marked Published during setup so current content remains eligible for publishing.
 
-## GitHub configuration
+## GitHub Actions configuration
 
 Repository **Settings → Secrets and variables → Actions**:
 
-**Secrets**
-- `NOTION_TOKEN`: the Internal Integration Secret for the `sledmc-cms-sync` integration. Never put this value in source code or chat.
+**Secret**
+- `NOTION_TOKEN`: Internal Integration Secret for `sledmc-cms-sync`. Keep it secret; never put it in source code or chat.
 
 **Variables**
-- `NOTION_TESTIMONIALS_DATABASE_ID`: the database ID for the existing Testamonials database (not its `collection://` data-source URL).
-- `NOTION_CMS_JSON_DATA_SOURCE_ID`: the data-source UUID for CMS JSON Documents: `431c499e-89f8-8113-8a71-000bb999bdba`. You may use the bare UUID or the full `collection://` URI.
+- `NOTION_CMS_JSON_DATA_SOURCE_ID`: `431c499e-89f8-8113-8a71-000bb999bdba`
+- `NOTION_FOUNDER_PROFILE_DATA_SOURCE_ID`: `431c499e-89f8-81a7-8887-000b9de82956` (optional; this is also the script default)
 
-In Notion, share both **Testamonials** and **CMS JSON Documents** directly with the `sledmc-cms-sync` integration. Sharing only the parent page may not grant API access to the database.
+Share each of the three Notion data sources directly with the `sledmc-cms-sync` integration. Sharing only the parent page may not grant API access.
 
-## Unified workflow
+## Run and verify
 
-The **Sync Notion CMS** GitHub Actions workflow runs manually and hourly. It:
-1. Runs `scripts/cms/sync-all.mjs`, the single entry point for all Notion CMS adapters.
-2. Exports and validates published CMS JSON Documents.
-3. Exports and validates structured testimonials.
-4. Commits all changed files under `data/` together.
+Open **GitHub → Actions → Sync Notion CMS → Run workflow**. A successful run reports counts for Published JSON documents, founder profiles, testimonials, and changed files. If any files changed, the workflow creates one commit under `data/`; the Git push triggers Vercel production deployment.
 
-The two adapters retain their respective Notion API versions and data schemas, but execute as one job. If either adapter fails, the workflow fails and does not commit a partial sync. Empty datasets, invalid JSON, duplicate paths, and paths outside the approved data folders fail the run instead of overwriting content.
-
-After the commit reaches the Vercel-connected deployment branch, Vercel builds and deploys the updated site.
-
-## Local checks
+Local syntax check:
 
 ```bash
 node --check scripts/cms/sync-all.mjs
-node --check scripts/cms/sync-json-documents.mjs
-node --check scripts/cms/sync-testimonials.mjs
 ```
