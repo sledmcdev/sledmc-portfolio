@@ -1,5 +1,5 @@
 {
-"testimonialType": "employer",
-"quoteMark": "“",
-"photoLabel": "{name} Photo"
+  "testimonialType": "employer",
+  "quoteMark": "“",
+  "photoLabel": "{name} Photo"
 }

@@ -1,4 +1,8 @@
 {
-"featureIcon": "CheckCircle",
-"cta": { "label": "Inquire About This Model", "href": "/organizations/partner-with-us", "icon": "ArrowRight" }
+  "featureIcon": "CheckCircle",
+  "cta": {
+    "label": "Inquire About This Model",
+    "href": "/organizations/partner-with-us",
+    "icon": "ArrowRight"
+  }
 }
