@@ -83,3 +83,17 @@ test("ignores Notion's empty paragraph before nested object-array field toggles"
     items: [{ title: "First item", body: "Description" }],
   });
 });
+
+
+test("ignores a paragraph that repeats its object-array list item label", () => {
+  const item = b("First item", [
+    p("First item"),
+    t("title", [p("First item")]),
+    t("body", [p("Description")]),
+  ]);
+  assert.deepEqual(parseTreeEditor([
+    t("items", [item]),
+  ], { items: [{ title: "", body: "" }] }), {
+    items: [{ title: "First item", body: "Description" }],
+  });
+});

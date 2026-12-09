@@ -33,14 +33,21 @@ function parseScalar(template, block, path) {
   fail("unsupported scalar template type.", path);
 }
 
-function parseObject(template, blocks, path) {
-  // Notion may insert an empty paragraph as the first child of a list item
-  // before its nested field toggles. It carries no editor value and is safe
-  // to ignore; non-empty unexpected blocks remain errors.
-  const fieldBlocks = blocks.filter((block) =>
-    !(block?.type === "paragraph" && !textOf(block).trim())
-  );
-  if (fieldBlocks.some((block) => !isToggleBlock(block))) fail("objects must contain toggle blocks or expandable heading blocks, one for each field.", path);
+function parseObject(template, blocks, path, listItemLabel = "") {
+  // Notion may materialize a list item's own label as a paragraph child before
+  // its nested field headings. It is presentation text, not an object field.
+  // Ignore that duplicate label (and empty spacer paragraphs), but reject all
+  // other unexpected non-field blocks.
+  const fieldBlocks = blocks.filter((block) => {
+    if (block?.type !== "paragraph") return true;
+    const paragraphText = textOf(block).trim();
+    return paragraphText !== "" && paragraphText !== listItemLabel;
+  });
+  if (fieldBlocks.some((block) => !isToggleBlock(block))) {
+    const unexpected = fieldBlocks.find((block) => !isToggleBlock(block));
+    fail("objects must contain toggle blocks or expandable heading blocks, one for each field; found " +
+      unexpected.type + (textOf(unexpected).trim() ? ' "' + textOf(unexpected).trim() + '"' : "") + ".", path);
+  }
   const byName = new Map();
   for (const block of fieldBlocks) {
     const name = textOf(block).trim();
@@ -60,12 +67,12 @@ function parseArray(template, blocks, path) {
   if (!Array.isArray(template) || !template.length) {
     fail("cannot infer the item structure from an empty legacy array; keep this document in legacy JSON format until an item template is defined.", path);
   }
-  return blocks.map((block, index) => parseNode(template[0], block, path + "[" + index + "]"));
+  return blocks.map((block, index) => parseNode(template[0], block, path + "[" + index + "]", textOf(block).trim()));
 }
 
-function parseNode(template, block, path) {
+function parseNode(template, block, path, listItemLabel = "") {
   if (Array.isArray(template)) return parseArray(template, childrenOf(block), path);
-  if (template !== null && typeof template === "object") return parseObject(template, childrenOf(block), path);
+  if (template !== null && typeof template === "object") return parseObject(template, childrenOf(block), path, listItemLabel);
   return parseScalar(template, block, path);
 }
 
