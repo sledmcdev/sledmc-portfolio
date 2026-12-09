@@ -3,8 +3,11 @@ const textOf = (block) => (block?.[block.type]?.rich_text || []).map((part) => p
 const childrenOf = (block) => Array.isArray(block?.editorChildren) ? block.editorChildren : [];
 // Notion's expandable heading blocks are returned by the API as heading_1/2/3
 // with is_toggleable=true, even though ordinary toggles use type="toggle".
+// Notion can expose nested toggle headings inside list items as ordinary
+// heading blocks (is_toggleable=false). The JSON template still constrains
+// their names and required fields, so accept heading blocks as object fields.
 const isToggleBlock = (block) => block?.type === "toggle" ||
-  (/^heading_[1-3]$/.test(block?.type) && block[block.type]?.is_toggleable === true);
+  /^heading_[1-3]$/.test(block?.type);
 const fail = (message, path) => { throw new Error("CMS tree editor " + path + ": " + message); };
 
 function parseScalar(template, block, path) {
