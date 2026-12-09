@@ -1,33 +1,33 @@
 {
-  "ariaLabel": "Hero",
-  "eyebrow": "SPECIALIST RECRUITMENT AGENCY",
-  "headline": {
-    "before": "Connecting ",
-    "highlight": "elite talent",
-    "after": " with visionary organizations."
-  },
-  "ctas": [
-    { "label": "Candidates", "href": "/candidates", "variant": "primary" },
-    { "label": "Partners (Employers)", "href": "/clients", "variant": "primary" }
-  ],
-  "quickStats": [
-    {
-      "value": "15+",
-      "label": "YEARS EXP"
-    },
-    {
-      "value": "500+",
-      "label": "PLACEMENTS"
-    },
-    {
-      "value": "100+",
-      "label": "ORGANIZATIONS"
-    },
-    {
-      "value": "20+",
-      "label": "SECTORS"
-    }
-  ],
-  "image": "/images/home/hero.png",
-  "imageAlt": "SLEDMC recruitment and vocational mobility"
+"ariaLabel": "Hero",
+"eyebrow": "SPECIALIST RECRUITMENT AGENCY",
+"headline": {
+"before": "Connecting ",
+"highlight": "elite talent",
+"after": " with visionary organizations."
+},
+"ctas": [
+{ "label": "Candidates", "href": "/candidates", "variant": "primary" },
+{ "label": "Partners (Employers)", "href": "/clients", "variant": "primary" }
+],
+"quickStats": [
+{
+"value": "15+",
+"label": "YEARS EXP"
+},
+{
+"value": "500+",
+"label": "PLACEMENTS"
+},
+{
+"value": "100+",
+"label": "ORGANIZATIONS"
+},
+{
+"value": "20+",
+"label": "SECTORS"
+}
+],
+"image": "/images/home/hero.png",
+"imageAlt": "SLEDMC recruitment and vocational mobility"
 }
