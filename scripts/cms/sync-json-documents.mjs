@@ -5,8 +5,8 @@
  *
  * Each Notion row maps to one existing JSON file under data/collections,
  * data/pages, or data/site. The four Content Part properties are concatenated
- * in order. The testimonials JSON path is reserved for the structured
- * testimonials adapter, which runs from sync-all.mjs.
+ * in order. The founder and testimonials JSON paths are reserved for their
+ * structured Notion database adapters, which run from sync-all.mjs.
  */
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -18,7 +18,10 @@ const DATA_SOURCE_ID = (process.env.NOTION_CMS_JSON_DATA_SOURCE_ID ?? "").replac
 const NOTION_VERSION = "2025-09-03";
 const PARTS = ["Content Part 1", "Content Part 2", "Content Part 3", "Content Part 4"];
 const ALLOWED_PREFIXES = ["data/collections/", "data/pages/", "data/site/"];
-const RESERVED_PATHS = new Set(["data/collections/testimonials.json"]);
+const RESERVED_PATHS = new Set([
+  "data/collections/founder.json",
+  "data/collections/testimonials.json",
+]);
 
 if (!TOKEN || !DATA_SOURCE_ID) {
   throw new Error("Missing NOTION_TOKEN or NOTION_CMS_JSON_DATA_SOURCE_ID.");
@@ -77,7 +80,7 @@ function normalizeDocument(page) {
   const status = plainText(properties.Status);
   if (status !== "Published") return null;
   if (RESERVED_PATHS.has(filePath)) {
-    console.log(`Skipping ${filePath}; it is owned by the structured testimonials database.`);
+    console.log(`Skipping ${filePath}; it is owned by its structured Notion database adapter.`);
     return null;
   }
 
