@@ -7,7 +7,7 @@ The **SLEDMC-CMS** Notion workspace is the editing interface for the website. Th
 - Only rows whose **Status** is exactly **Published** are exported.
 - Draft, empty, or missing Status values are not published.
 - Existing live JSON is retained when a source has no Published rows, preventing an empty or misconfigured database from wiping the website.
-- A non-empty source exports only its Published rows. Changing a record to Draft removes it from the next non-empty structured export.
+- A source with Published rows exports only those rows. Draft rows are excluded. If a source has zero Published rows, the publisher makes no change to its existing JSON file as a safety measure; this avoids an accidental empty database wiping live content.
 - JSON Documents keep their existing full-file JSON contract. The structured Founder Profile and Testamonials databases keep their existing field-to-JSON contracts.
 - All sources are read and validated before any output file is written. Invalid JSON, duplicate IDs/paths, missing required fields, or an API/permission error fails the job before commit.
 
