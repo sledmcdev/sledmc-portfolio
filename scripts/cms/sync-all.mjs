@@ -11,19 +11,50 @@ const ALLOWED_PREFIXES = ["data/collections/", "data/pages/", "data/site/"];
 
 if (!TOKEN) throw new Error("Missing NOTION_TOKEN.");
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function notionRequest(method, path, body) {
-  const response = await fetch("https://api.notion.com/v1/" + path, {
-    method,
-    headers: {
-      Authorization: "Bearer " + TOKEN,
-      "Notion-Version": "2025-09-03",
-      "Content-Type": "application/json",
-    },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
-  const payload = await response.json();
-  if (!response.ok) throw new Error("Notion API " + response.status + ": " + JSON.stringify(payload));
-  return payload;
+  const maxAttempts = 6;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const response = await fetch("https://api.notion.com/v1/" + path, {
+      method,
+      headers: {
+        Authorization: "Bearer " + TOKEN,
+        "Notion-Version": "2025-09-03",
+        "Content-Type": "application/json",
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+    const payload = await response.json();
+    if (response.ok) return payload;
+
+    if (response.status === 429 && attempt < maxAttempts) {
+      const retryAfter = Number(payload.additional_data?.retry_after || response.headers.get("retry-after"));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(1000 * (2 ** (attempt - 1)), 30000);
+      const jitterMs = Math.floor(Math.random() * 1000);
+      console.warn("Notion rate limited " + method + " " + path + "; retrying in " + Math.ceil((waitMs + jitterMs) / 1000) + "s (attempt " + (attempt + 1) + "/" + maxAttempts + ").");
+      await sleep(waitMs + jitterMs);
+      continue;
+    }
+    throw new Error("Notion API " + response.status + ": " + JSON.stringify(payload));
+  }
+  throw new Error("Notion API request exhausted retries: " + method + " " + path);
+}
+
+async function mapWithConcurrency(items, limit, mapper) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= items.length) return;
+      results[index] = await mapper(items[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
+  return results;
 }
 
 async function getAllRows() {
@@ -161,7 +192,9 @@ async function main() {
   const rows = await getAllRows();
   if (rows.length === 0) throw new Error("CMS JSON Documents is empty; refusing to change website files.");
 
-  const documents = await Promise.all(rows.map(normalizeDocument));
+  // Keep Notion block reads below the API's burst threshold; each document may
+  // recursively fetch several child-block pages. notionRequest also retries 429s.
+  const documents = await mapWithConcurrency(rows, 3, normalizeDocument);
   const seenPaths = new Set();
   for (const document of documents) {
     if (seenPaths.has(document.filePath)) throw new Error("Duplicate Source File in Notion: " + document.filePath);
