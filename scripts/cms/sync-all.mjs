@@ -120,23 +120,25 @@ async function normalizeDocument(page) {
   }
 
   const editorFormat = propertyText(properties["Editor Format"]).trim() || "legacy-json";
-  const content = restoreJsonText(PARTS.map((name) => propertyText(properties[name])).join(""));
-  if (!content) throw new Error("CMS document is empty: " + filePath);
   let template;
-  try {
-    template = JSON.parse(content);
-  } catch (error) {
-    throw new Error("Invalid fallback JSON in " + filePath + ": " + error.message);
-  }
-
   let parsed;
+
   if (editorFormat === "founder-v1") {
     if (filePath !== "data/collections/founder.json") throw new Error("founder-v1 editor can only publish data/collections/founder.json.");
+    // Keep the original founder-v1 fallback independent: older rows may have
+    // rich-text-split JSON properties that are not needed by this editor.
     parsed = await founderEditorJson(page);
-  } else if (editorFormat === "tree-v1") {
-    parsed = parseTreeEditor(await getPageBlocks(page.id), template);
-  } else if (editorFormat === "legacy-json") {
-    parsed = template;
+  } else if (editorFormat === "tree-v1" || editorFormat === "legacy-json") {
+    const content = restoreJsonText(PARTS.map((name) => propertyText(properties[name])).join(""));
+    if (!content) throw new Error("CMS document is empty: " + filePath);
+    try {
+      template = JSON.parse(content);
+    } catch (error) {
+      throw new Error("Invalid fallback JSON in " + filePath + ": " + error.message);
+    }
+    parsed = editorFormat === "tree-v1"
+      ? parseTreeEditor(await getPageBlocks(page.id), template)
+      : template;
   } else {
     throw new Error("Unsupported Editor Format for " + filePath + ": " + editorFormat);
   }
