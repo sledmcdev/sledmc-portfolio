@@ -106,7 +106,7 @@ async function main() {
   validate(records);
 
   // Keep the output contract consumed by the existing React components.
-  const next = `${JSON.stringify(records, null, 2)}\\n`;
+  const next = `${JSON.stringify(records, null, 2)}\n`;
   const current = await readFile(OUTPUT, "utf8").catch(() => null);
   if (current === next) {
     console.log("Testimonials are already up to date.");
