@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve, sep } from "node:path";
+import { parseTreeEditor } from "./editor-tree.mjs";
 
 const ROOT = process.cwd();
 const TOKEN = process.env.NOTION_TOKEN;
@@ -61,7 +62,11 @@ async function getPageBlocks(pageId) {
   let cursor;
   do {
     const result = await notionRequest("GET", "blocks/" + pageId + "/children?page_size=100" + (cursor ? "&start_cursor=" + encodeURIComponent(cursor) : ""));
-    blocks.push(...(result.results || []));
+    const current = result.results || [];
+    for (const block of current) {
+      if (block.has_children) block.editorChildren = await getPageBlocks(block.id);
+    }
+    blocks.push(...current);
     cursor = result.has_more ? result.next_cursor : undefined;
     if (result.has_more && !cursor) throw new Error("Notion block pagination returned has_more without next_cursor.");
   } while (cursor);
@@ -114,19 +119,26 @@ async function normalizeDocument(page) {
     throw new Error("Unsafe or non-JSON CMS path: " + filePath);
   }
 
-  const editorFormat = propertyText(properties["Editor Format"]).trim();
+  const editorFormat = propertyText(properties["Editor Format"]).trim() || "legacy-json";
+  const content = restoreJsonText(PARTS.map((name) => propertyText(properties[name])).join(""));
+  if (!content) throw new Error("CMS document is empty: " + filePath);
+  let template;
+  try {
+    template = JSON.parse(content);
+  } catch (error) {
+    throw new Error("Invalid fallback JSON in " + filePath + ": " + error.message);
+  }
+
   let parsed;
   if (editorFormat === "founder-v1") {
     if (filePath !== "data/collections/founder.json") throw new Error("founder-v1 editor can only publish data/collections/founder.json.");
     parsed = await founderEditorJson(page);
+  } else if (editorFormat === "tree-v1") {
+    parsed = parseTreeEditor(await getPageBlocks(page.id), template);
+  } else if (editorFormat === "legacy-json") {
+    parsed = template;
   } else {
-    const content = restoreJsonText(PARTS.map((name) => propertyText(properties[name])).join(""));
-    if (!content) throw new Error("CMS document is empty: " + filePath);
-    try {
-      parsed = JSON.parse(content);
-    } catch (error) {
-      throw new Error("Invalid JSON in " + filePath + ": " + error.message);
-    }
+    throw new Error("Unsupported Editor Format for " + filePath + ": " + editorFormat);
   }
 
   const actualType = propertyText(properties["Content Type"]).trim().toLowerCase();
