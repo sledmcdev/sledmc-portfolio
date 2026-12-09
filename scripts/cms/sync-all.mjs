@@ -103,7 +103,7 @@ function normalizeFounder(page) {
   return {
     name: propertyText(p.Name).trim(),
     designation: propertyText(p.Designation).trim(),
-    message: propertyText(p.Message).trim().replace(/<br\\s*\\/>/g, "\n\n"),
+    message: propertyText(p.Message).trim().replace(/<br\s*\/>/g, "\n\n"),
     philosophy: propertyText(p.Philosophy).trim(),
   };
 }
