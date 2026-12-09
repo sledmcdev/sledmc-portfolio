@@ -1,47 +1,44 @@
-# Notion CMS sync
+# SLEDMC Notion CMS publishing
 
-The SLEDMC CMS is managed in the Notion workspace under **SLEDMC-CMS**. GitHub remains the production JSON source consumed by the existing React site; this workflow publishes approved Notion edits into the exact existing JSON paths.
+CMS JSON Documents is the single source of truth for all website content. Every row represents one JSON file consumed by the website. There are no separate Founder Profile or Testamonials sync jobs.
 
-## Notion data sources
+## How to publish
 
-- **CMS JSON Documents** (`collection://431c499e-89f8-8113-8a71-000bb999bdba`): canonical full-file content for the website's JSON documents under `data/collections/`, `data/pages/`, and `data/site/`.
-- **Testamonials**: structured database synced by the testimonials adapter to `data/collections/testimonials.json`.
+1. Open the CMS JSON Documents database inside SLEDMC-CMS.
+2. Find the row for the JSON file you want to change.
+3. Edit Content Part 1–4. The parts are concatenated in order; leave unused parts blank.
+4. Keep Source File unchanged unless intentionally changing the destination. It must be a JSON path under data/collections/, data/pages/, or data/site/.
+5. Keep Content Type as array or object, matching the top-level JSON value.
+6. Save the Notion row, then run GitHub → Actions → Sync Notion CMS → Run workflow.
 
-The two Notion sources remain separate because the CMS JSON Documents database stores whole JSON files, while Testamonials has individual editable fields for each testimonial. They are now run through one unified sync entry point and one GitHub Actions workflow.
+The workflow reads every row in this one database, validates all JSON and paths, updates every changed repository JSON file, and makes one Git commit. The push triggers the Vercel deployment connected to the repository.
 
-Each CMS JSON Documents row represents one repository JSON file. The `Source File` property must be a path under `data/collections/`, `data/pages/`, or `data/site/`. JSON is stored in `Content Part 1` through `Content Part 4` in order. Set `Status` to `Published` to publish it; Draft rows are ignored. `Content Type` must match the parsed JSON top-level type. The path `data/collections/testimonials.json` is reserved for the structured testimonials database and must not be duplicated in CMS JSON Documents.
+## Main database
 
-The importer preserves existing JSON structure and local asset paths. Do not put secrets in CMS content.
+- Data source: collection://431c499e-89f8-8113-8a71-000bb999bdba
+- Required properties: Source File (title), Content Type (select: object/array), Group (select), and Content Part 1 through Content Part 4 (text).
+- There is no Status property or Draft/Published gate. Every row is included in each sync.
+- Founder and testimonials are ordinary JSON documents in this same database, mapped to data/collections/founder.json and data/collections/testimonials.json.
 
-## GitHub configuration
+The old Founder Profile and Testamonials databases are not read by the workflow. Their Status properties have been removed. Use the corresponding rows in CMS JSON Documents for future edits.
 
-Repository **Settings → Secrets and variables → Actions**:
+## GitHub Actions configuration
 
-**Secrets**
-- `NOTION_TOKEN`: the Internal Integration Secret for the `sledmc-cms-sync` integration. Never put this value in source code or chat.
+Repository Settings → Secrets and variables → Actions:
 
-**Variables**
-- `NOTION_TESTIMONIALS_DATABASE_ID`: the database ID for the existing Testamonials database (not its `collection://` data-source URL).
-- `NOTION_CMS_JSON_DATA_SOURCE_ID`: the data-source UUID for CMS JSON Documents: `431c499e-89f8-8113-8a71-000bb999bdba`. You may use the bare UUID or the full `collection://` URI.
+Secret:
+- NOTION_TOKEN: Internal Integration Secret for sledmc-cms-sync. Never put it in source code or chat.
 
-In Notion, share both **Testamonials** and **CMS JSON Documents** directly with the `sledmc-cms-sync` integration. Sharing only the parent page may not grant API access to the database.
+Variable:
+- NOTION_CMS_JSON_DATA_SOURCE_ID: 431c499e-89f8-8113-8a71-000bb999bdba
 
-## Unified workflow
+Share CMS JSON Documents directly with the sledmc-cms-sync Notion integration. Sharing only the parent page may not grant API access.
 
-The **Sync Notion CMS** GitHub Actions workflow runs manually and hourly. It:
-1. Runs `scripts/cms/sync-all.mjs`, the single entry point for all Notion CMS adapters.
-2. Exports and validates published CMS JSON Documents.
-3. Exports and validates structured testimonials.
-4. Commits all changed files under `data/` together.
+## Safety and behaviour
 
-The two adapters retain their respective Notion API versions and data schemas, but execute as one job. If either adapter fails, the workflow fails and does not commit a partial sync. Empty datasets, invalid JSON, duplicate paths, and paths outside the approved data folders fail the run instead of overwriting content.
-
-After the commit reaches the Vercel-connected deployment branch, Vercel builds and deploys the updated site.
-
-## Local checks
-
-```bash
-node --check scripts/cms/sync-all.mjs
-node --check scripts/cms/sync-json-documents.mjs
-node --check scripts/cms/sync-testimonials.mjs
-```
+- Every row must contain valid JSON. A malformed row fails the run before any JSON file is written.
+- Duplicate destination paths fail the run.
+- Writes are restricted to the three website data folders.
+- An empty database fails safely rather than clearing website data.
+- Deleting a Notion row does not automatically delete its old JSON file; remove website content deliberately through a reviewed repository change.
+- Only changed files are written. All changes are committed together once, then Vercel deploys from the Git push.
