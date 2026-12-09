@@ -29,9 +29,9 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_CMS_JSON_DATA_SOURCE_ID: ${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
-          NOTION_TESTIMONIALS_DATABASE_ID: ${{ vars.NOTION_TESTIMONIALS_DATABASE_ID }}
+          NOTION_FOUNDER_PROFILE_DATA_SOURCE_ID: ${{ vars.NOTION_FOUNDER_PROFILE_DATA_SOURCE_ID }}
 
-      - name: Commit changed CMS content
+      - name: Commit all changed CMS content once
         run: |
           if git diff --quiet -- data/; then
             echo "No CMS changes to commit."
