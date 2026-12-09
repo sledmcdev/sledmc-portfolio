@@ -27,7 +27,12 @@ jobs:
           node-version: 20
 
       - name: Validate publisher syntax
-        run: node --check scripts/cms/sync-all.mjs
+        run: |
+          node --check scripts/cms/sync-all.mjs
+          node --check scripts/cms/editor-tree.mjs
+
+      - name: Test universal CMS editor parser
+        run: node --test scripts/cms/editor-tree.test.mjs
 
       - name: Sync all JSON documents from the main Notion CMS database
         if: github.event_name != 'pull_request'
