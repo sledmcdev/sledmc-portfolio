@@ -5,7 +5,8 @@
  *
  * Each Notion row maps to one existing JSON file under data/collections,
  * data/pages, or data/site. The four Content Part properties are concatenated
- * in order. Testimonials remain owned by sync-testimonials.mjs.
+ * in order. The testimonials JSON path is reserved for the structured
+ * testimonials adapter, which runs from sync-all.mjs.
  */
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -17,7 +18,7 @@ const DATA_SOURCE_ID = (process.env.NOTION_CMS_JSON_DATA_SOURCE_ID ?? "").replac
 const NOTION_VERSION = "2025-09-03";
 const PARTS = ["Content Part 1", "Content Part 2", "Content Part 3", "Content Part 4"];
 const ALLOWED_PREFIXES = ["data/collections/", "data/pages/", "data/site/"];
-const EXCLUDED_PATHS = new Set(["data/collections/testimonials.json"]);
+const RESERVED_PATHS = new Set(["data/collections/testimonials.json"]);
 
 if (!TOKEN || !DATA_SOURCE_ID) {
   throw new Error("Missing NOTION_TOKEN or NOTION_CMS_JSON_DATA_SOURCE_ID.");
@@ -75,7 +76,10 @@ function normalizeDocument(page) {
   const filePath = plainText(properties["Source File"]).trim();
   const status = plainText(properties.Status);
   if (status !== "Published") return null;
-  if (EXCLUDED_PATHS.has(filePath)) return null;
+  if (RESERVED_PATHS.has(filePath)) {
+    console.log(`Skipping ${filePath}; it is owned by the structured testimonials database.`);
+    return null;
+  }
 
   if (!ALLOWED_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
     throw new Error(`Refusing to write a path outside the CMS data folders: ${filePath || "(empty)"}`);
@@ -142,7 +146,6 @@ async function main() {
   }
 
   console.log(`Processed ${documents.length} published CMS JSON documents; changed ${changed} files.`);
-  console.log("Testimonials are synced separately by sync-testimonials.mjs.");
 }
 
 main().catch((error) => {

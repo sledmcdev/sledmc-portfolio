@@ -24,16 +24,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Sync Notion CMS JSON documents
-        run: node scripts/cms/sync-json-documents.mjs
+      - name: Sync all Notion CMS sources
+        run: node scripts/cms/sync-all.mjs
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_CMS_JSON_DATA_SOURCE_ID: ${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
-
-      - name: Sync Notion testimonials
-        run: node scripts/cms/sync-testimonials.mjs
-        env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_TESTIMONIALS_DATABASE_ID: ${{ vars.NOTION_TESTIMONIALS_DATABASE_ID }}
 
       - name: Commit changed CMS content
