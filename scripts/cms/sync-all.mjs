@@ -51,12 +51,11 @@ function propertyText(property) {
 
 function restoreJsonText(value) {
   return value
-    .replace(/<br\\s*\/?\s*>/gi, "\\n")
-    .replace(/\\\\([^\\w\\s])/g, "$1")
-    .replace(/\\\\(["|_])/g, "$1")
+    .replace(/<br\s*\/?\s*>/gi, "\n")
+    .replace(/\\([^\w\s])/g, "$1")
+    .replace(/\\(["|_])/g, "$1")
     .trim();
 }
-
 async function getPageBlocks(pageId) {
   const blocks = [];
   let cursor;
