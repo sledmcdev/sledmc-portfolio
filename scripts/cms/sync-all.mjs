@@ -74,6 +74,7 @@ async function founderEditorJson(page) {
   let currentField = null;
   for (const block of blocks) {
     if (block.has_children) throw new Error("Nested blocks are not supported in founder editor yet; refusing to sync.");
+    if (block.type === "heading_1") continue;
     if (block.type === "heading_2" || block.type === "heading_3") {
       const heading = (block[block.type].rich_text || []).map((part) => part.plain_text || part.text?.content || "").join("").trim().toLowerCase();
       const field = ({ name: "name", designation: "designation", "founder message": "message", message: "message", philosophy: "philosophy" })[heading];
@@ -104,7 +105,7 @@ async function normalizeDocument(page) {
   if (!ALLOWED_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
     throw new Error("Refusing to write outside approved CMS folders: " + (filePath || "(empty)"));
   }
-  if (filePath.includes("\\\\") || filePath.split("/").some((part) => part === "." || part === "..") || !filePath.endsWith(".json")) {
+  if (filePath.includes("\\") || filePath.split("/").some((part) => part === "." || part === "..") || !filePath.endsWith(".json")) {
     throw new Error("Unsafe or non-JSON CMS path: " + filePath);
   }
 
