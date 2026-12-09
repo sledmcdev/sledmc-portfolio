@@ -13,7 +13,7 @@ import { dirname, resolve, sep } from "node:path";
 
 const ROOT = process.cwd();
 const TOKEN = process.env.NOTION_TOKEN;
-const DATA_SOURCE_ID = process.env.NOTION_CMS_JSON_DATA_SOURCE_ID;
+const DATA_SOURCE_ID = (process.env.NOTION_CMS_JSON_DATA_SOURCE_ID ?? "").replace(/^collection:\/\//, "");
 const NOTION_VERSION = "2025-09-03";
 const PARTS = ["Content Part 1", "Content Part 2", "Content Part 3", "Content Part 4"];
 const ALLOWED_PREFIXES = ["data/collections/", "data/pages/", "data/site/"];
