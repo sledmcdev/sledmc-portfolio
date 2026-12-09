@@ -2,14 +2,15 @@
 
 /**
  * Single entry point for the complete Notion CMS sync.
- * Each adapter retains its own Notion schema/API handling, while the workflow
- * runs both under one step and commits their outputs together.
+ * Each adapter owns one structured source and output path; the workflow
+ * commits all generated JSON files together.
  */
 
 import { spawnSync } from "node:child_process";
 
 const adapters = [
   "scripts/cms/sync-json-documents.mjs",
+  "scripts/cms/sync-founder-profile.mjs",
   "scripts/cms/sync-testimonials.mjs",
 ];
 
