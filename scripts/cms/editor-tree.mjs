@@ -1,11 +1,15 @@
 const LIST_ITEM_TYPES = new Set(["bulleted_list_item", "numbered_list_item"]);
 const textOf = (block) => (block?.[block.type]?.rich_text || []).map((part) => part.plain_text ?? part.text?.content ?? "").join("");
 const childrenOf = (block) => Array.isArray(block?.editorChildren) ? block.editorChildren : [];
+// Notion's expandable heading blocks are returned by the API as heading_1/2/3
+// with is_toggleable=true, even though ordinary toggles use type="toggle".
+const isToggleBlock = (block) => block?.type === "toggle" ||
+  (/^heading_[1-3]$/.test(block?.type) && block[block.type]?.is_toggleable === true);
 const fail = (message, path) => { throw new Error("CMS tree editor " + path + ": " + message); };
 
 function parseScalar(template, block, path) {
   let value;
-  if (block.type === "toggle") {
+  if (isToggleBlock(block)) {
     const children = childrenOf(block);
     if (children.some((child) => child.type !== "paragraph")) fail("scalar fields may contain paragraph blocks only.", path);
     value = children.map(textOf).join("\n\n");
@@ -27,7 +31,7 @@ function parseScalar(template, block, path) {
 }
 
 function parseObject(template, blocks, path) {
-  if (blocks.some((block) => block.type !== "toggle")) fail("objects must contain toggle blocks, one for each field.", path);
+  if (blocks.some((block) => !isToggleBlock(block))) fail("objects must contain toggle blocks or expandable heading blocks, one for each field.", path);
   const byName = new Map();
   for (const block of blocks) {
     const name = textOf(block).trim();
