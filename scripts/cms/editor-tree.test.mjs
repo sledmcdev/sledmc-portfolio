@@ -52,3 +52,20 @@ test("accepts nested expandable heading blocks", () => {
     heading("profile", [heading("role", [p("Lead")])]),
   ], { profile: { role: "Old" } }), { profile: { role: "Lead" } });
 });
+
+test("accepts nested headings exposed without toggleable metadata inside object-array items", () => {
+  const heading = (name, value) => ({
+    type: "heading_2",
+    heading_2: { rich_text: rt(name), is_toggleable: false },
+    editorChildren: [p(value)],
+  });
+  const item = b("Recruitment Agencies", [
+    heading("title", "Recruitment Agencies"),
+    heading("desc", "Partner with us."),
+  ]);
+  assert.deepEqual(parseTreeEditor([
+    t("items", [item]),
+  ], { items: [{ title: "", desc: "" }] }), {
+    items: [{ title: "Recruitment Agencies", desc: "Partner with us." }],
+  });
+});

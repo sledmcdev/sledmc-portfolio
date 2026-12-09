@@ -12,10 +12,18 @@ const ALLOWED_PREFIXES = ["data/collections/", "data/pages/", "data/site/"];
 if (!TOKEN) throw new Error("Missing NOTION_TOKEN.");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let nextNotionRequestAt = 0;
+async function waitForNotionRequestSlot() {
+  const now = Date.now();
+  const waitMs = Math.max(0, nextNotionRequestAt - now);
+  nextNotionRequestAt = Math.max(now, nextNotionRequestAt) + 350;
+  if (waitMs) await sleep(waitMs);
+}
 
 async function notionRequest(method, path, body) {
   const maxAttempts = 6;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    await waitForNotionRequestSlot();
     const response = await fetch("https://api.notion.com/v1/" + path, {
       method,
       headers: {
@@ -167,9 +175,15 @@ async function normalizeDocument(page) {
     } catch (error) {
       throw new Error("Invalid fallback JSON in " + filePath + ": " + error.message);
     }
-    parsed = editorFormat === "tree-v1"
-      ? parseTreeEditor(await getPageBlocks(page.id), template)
-      : template;
+    if (editorFormat === "tree-v1") {
+      try {
+        parsed = parseTreeEditor(await getPageBlocks(page.id), template);
+      } catch (error) {
+        throw new Error("Failed to parse " + filePath + " (Notion page " + page.id + "): " + error.message);
+      }
+    } else {
+      parsed = template;
+    }
   } else {
     throw new Error("Unsupported Editor Format for " + filePath + ": " + editorFormat);
   }
