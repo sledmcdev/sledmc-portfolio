@@ -27,8 +27,8 @@ jobs:
       - name: Sync all JSON documents from the main Notion CMS database
         run: node scripts/cms/sync-all.mjs
         env:
-          NOTION_TOKEN: \${{ secrets.NOTION_TOKEN }}
-          NOTION_CMS_JSON_DATA_SOURCE_ID: \${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_CMS_JSON_DATA_SOURCE_ID: ${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
 
       - name: Commit all changed CMS content once
         run: |
