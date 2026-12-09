@@ -69,3 +69,17 @@ test("accepts nested headings exposed without toggleable metadata inside object-
     items: [{ title: "Recruitment Agencies", desc: "Partner with us." }],
   });
 });
+
+test("ignores Notion's empty paragraph before nested object-array field toggles", () => {
+  const emptyParagraph = { type: "paragraph", paragraph: { rich_text: [] } };
+  const item = b("First item", [
+    emptyParagraph,
+    t("title", [p("First item")]),
+    t("body", [p("Description")]),
+  ]);
+  assert.deepEqual(parseTreeEditor([
+    t("items", [item]),
+  ], { items: [{ title: "", body: "" }] }), {
+    items: [{ title: "First item", body: "Description" }],
+  });
+});

@@ -34,9 +34,15 @@ function parseScalar(template, block, path) {
 }
 
 function parseObject(template, blocks, path) {
-  if (blocks.some((block) => !isToggleBlock(block))) fail("objects must contain toggle blocks or expandable heading blocks, one for each field.", path);
+  // Notion may insert an empty paragraph as the first child of a list item
+  // before its nested field toggles. It carries no editor value and is safe
+  // to ignore; non-empty unexpected blocks remain errors.
+  const fieldBlocks = blocks.filter((block) =>
+    !(block?.type === "paragraph" && !textOf(block).trim())
+  );
+  if (fieldBlocks.some((block) => !isToggleBlock(block))) fail("objects must contain toggle blocks or expandable heading blocks, one for each field.", path);
   const byName = new Map();
-  for (const block of blocks) {
+  for (const block of fieldBlocks) {
     const name = textOf(block).trim();
     if (!name) fail("found a field with an empty name.", path);
     if (byName.has(name)) fail('duplicate field "' + name + '".', path);
