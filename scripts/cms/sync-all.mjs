@@ -87,7 +87,12 @@ async function founderEditorJson(page) {
     if (block.type === "paragraph") {
       const value = (block.paragraph.rich_text || []).map((part) => part.plain_text || part.text?.content || "").join("");
       if (!value.trim()) continue;
-      if (!currentField) throw new Error("Founder Profile editor text appears before its field heading.");
+      if (!currentField) {
+        const isEditorInstructions =
+          value.trim() === "Edit the text under each heading below. Keep all four headings unchanged. You can write normally; you do not need to edit JSON. The original JSON properties remain untouched as a fallback.";
+        if (isEditorInstructions) continue;
+        throw new Error("Founder Profile editor text appears before its field heading.");
+      }
       result[currentField] = result[currentField] ? result[currentField] + "\n\n" + value : value;
       continue;
     }
