@@ -51,7 +51,7 @@ function propertyText(property) {
 
 function restoreJsonText(value) {
   return value
-    .replace(/<br\\s*\\/?\\s*>/gi, "\\n")
+    .replace(/<br\\s*\/?\s*>/gi, "\\n")
     .replace(/\\\\([^\\w\\s])/g, "$1")
     .replace(/\\\\(["|_])/g, "$1")
     .trim();
@@ -88,7 +88,7 @@ async function founderEditorJson(page) {
       const value = (block.paragraph.rich_text || []).map((part) => part.plain_text || part.text?.content || "").join("");
       if (!value.trim()) continue;
       if (!currentField) throw new Error("Founder Profile editor text appears before its field heading.");
-      result[currentField] = result[currentField] ? result[currentField] + "\\n\\n" + value : value;
+      result[currentField] = result[currentField] ? result[currentField] + "\n\n" + value : value;
       continue;
     }
     throw new Error("Unsupported block type in Founder Profile editor: " + block.type);
@@ -129,7 +129,7 @@ async function normalizeDocument(page) {
   if (actualType !== expectedType) {
     throw new Error("Content Type mismatch for " + filePath + ": Notion says " + actualType + ", JSON is " + expectedType);
   }
-  return { filePath, content: JSON.stringify(parsed, null, 2) + "\\n" };
+  return { filePath, content: JSON.stringify(parsed, null, 2) + "\n" };
 }
 
 function safeOutputPath(filePath) {
