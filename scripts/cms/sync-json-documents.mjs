@@ -77,7 +77,8 @@ function normalizeDocument(page) {
   const status = plainText(properties.Status);
   if (status !== "Published") return null;
   if (RESERVED_PATHS.has(filePath)) {
-    throw new Error(`The path ${filePath} is reserved for the structured testimonials database; remove or rename this duplicate CMS row.`);
+    console.log(`Skipping ${filePath}; it is owned by the structured testimonials database.`);
+    return null;
   }
 
   if (!ALLOWED_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
