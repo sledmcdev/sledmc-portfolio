@@ -1,6 +1,8 @@
 name: Sync Notion CMS
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
@@ -24,13 +26,18 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validate publisher syntax
+        run: node --check scripts/cms/sync-all.mjs
+
       - name: Sync all JSON documents from the main Notion CMS database
+        if: github.event_name != 'pull_request'
         run: node scripts/cms/sync-all.mjs
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_CMS_JSON_DATA_SOURCE_ID: ${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
 
       - name: Commit all changed CMS content once
+        if: github.event_name != 'pull_request'
         run: |
           if git diff --quiet -- data/; then
             echo "No CMS changes to commit."
