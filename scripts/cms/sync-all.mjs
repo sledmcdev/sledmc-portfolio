@@ -53,7 +53,7 @@ function propertyText(property) {
 function restoreJsonText(value) {
   return value
     .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/\\\\([{}\[\]])/g, "$1")
+    .replace(/\\([{}\[\]])/g, "$1")
     .replace(/\\(["|_])/g, "$1")
     .trim();
 }
