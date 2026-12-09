@@ -24,20 +24,26 @@ jobs:
         with:
           node-version: 20
 
-      - name: Sync Notion content
+      - name: Sync Notion CMS JSON documents
+        run: node scripts/cms/sync-json-documents.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_CMS_JSON_DATA_SOURCE_ID: ${{ vars.NOTION_CMS_JSON_DATA_SOURCE_ID }}
+
+      - name: Sync Notion testimonials
         run: node scripts/cms/sync-testimonials.mjs
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_TESTIMONIALS_DATABASE_ID: ${{ vars.NOTION_TESTIMONIALS_DATABASE_ID }}
 
-      - name: Commit changed content
+      - name: Commit changed CMS content
         run: |
-          if git diff --quiet -- data/collections/testimonials.json; then
+          if git diff --quiet -- data/; then
             echo "No CMS changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/collections/testimonials.json
-          git commit -m "chore(cms): sync testimonials from Notion"
+          git add data/
+          git commit -m "chore(cms): sync published content from Notion"
           git push
