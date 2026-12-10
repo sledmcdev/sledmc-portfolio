@@ -28,7 +28,13 @@ export default function Footer() {
             </div>
             <div className={styles.ctaButtons}>
               {footer.ctaBand.buttons.map((b) => (
-                <Link key={b.label} href={b.href} className={`btn btn-${b.variant} btn-lg`}>
+                <Link
+                  key={b.label}
+                  href={b.href}
+                  className={`${styles.mainCtaBtn} ${
+                    b.variant === "secondary" ? styles.secondaryCtaBtn : ""
+                  }`}
+                >
                   {b.label} <ArrowUpRight size={18} />
                 </Link>
               ))}

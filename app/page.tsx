@@ -22,7 +22,7 @@ export default function Home() {
       <FounderVision /> */}
       <KeyStats />
       <ServicesGrid />
-      <IndustriesGrid />
+      {/* <IndustriesGrid /> */}
       <ApproachTimeline />
       <AwardsSection />
       <TestimonialsSlider />

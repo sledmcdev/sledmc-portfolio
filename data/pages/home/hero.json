@@ -3,8 +3,8 @@
 "eyebrow": "SPECIALIST RECRUITMENT AGENCY",
 "headline": {
 "before": "Connecting ",
-"highlight": "elite talent",
-"after": " with visionary organizations."
+"highlight": "Elite Talent",
+"after": " With Visionary Organizations."
 },
 "ctas": [
 { "label": "Candidates", "href": "/candidates", "variant": "primary" },
@@ -29,5 +29,5 @@
 }
 ],
 "image": "/images/home/hero.png",
-"imageAlt": "SLEDMC recruitment and vocational mobility"
+"imageAlt": "SLEDMC Recruitment And Vocational Mobility"
 }

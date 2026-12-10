@@ -15,9 +15,7 @@
   z-index: 1;
   flex: 1;
   width: 100%;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 60px;
+  display: flex;
   align-items: center;
   padding-top: 60px;
   padding-bottom: 5vh;
@@ -27,6 +25,7 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  max-width: 720px;
 }
 
 .headline {
@@ -35,6 +34,13 @@
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--heading-color);
+  -webkit-text-stroke: 1.5px #ffffff;
+  paint-order: stroke fill;
+}
+
+:global(.dark) .headline,
+:global([data-theme="dark"]) .headline {
+  -webkit-text-stroke: 1.5px #152032;
 }
 
 .subheadline {
@@ -44,56 +50,42 @@
   max-width: 540px;
 }
 
-
-/* Dual CTA (Candidates / Partners): two equal gold buttons in the right column */
+/* Dual CTA (Candidates / Partners): positioned on the left below text */
 .ctas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  width: 100%;
-  max-width: 520px;
-  justify-self: end;
-  align-self: end;
-}
-
-.ctaButton {
-  display: inline-flex !important;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-/* Quick Stats */
-.quickStats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-color);
-  margin-top: 12px;
-}
-
-.quickStat {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
 }
 
-.quickStatVal {
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--fg-color);
-  letter-spacing: -0.03em;
-  line-height: 1;
+.mainCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #d99b26;
+  color: #152032;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 9999px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.quickStatLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--amber);
-  letter-spacing: 0.2em;
+.mainCtaBtn:hover {
+  background: #eab308;
+  color: #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(217, 155, 38, 0.35);
 }
-
 
 /* Background image */
 .bgImage {
@@ -112,26 +104,28 @@
 }
 
 @media (max-width: 1024px) {
-  .inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-content: space-between;
-  }
-  .ctas {
-    justify-self: stretch;
-  }
-  /* Text spans the full width here, so keep the wash even */
   .bgOverlay {
     background: var(--hero-overlay-solid);
   }
 }
 
 @media (max-width: 600px) {
-  .quickStats {
-    grid-template-columns: repeat(2, 1fr);
+  .headline {
+    -webkit-text-stroke: 1px #ffffff;
   }
+
+  :global(.dark) .headline,
+  :global([data-theme="dark"]) .headline {
+    -webkit-text-stroke: 1px #152032;
+  }
+
   .ctas {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mainCtaBtn {
+    width: 100%;
   }
 }
 
