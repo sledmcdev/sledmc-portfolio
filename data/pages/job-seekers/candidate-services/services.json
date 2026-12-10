@@ -1,4 +1,8 @@
 {
-"cardIcon": "CheckCircle2",
-"cta": { "label": "Register With Us", "href": "/job-seekers/submit-cv", "icon": "ArrowRight" }
+  "cardIcon": "CheckCircle2",
+  "cta": {
+    "label": "Register With Us",
+    "href": "/job-seekers/submit-cv",
+    "icon": "ArrowRight"
+  }
 }

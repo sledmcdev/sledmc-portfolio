@@ -1,69 +1,69 @@
 [
-{
-"id": "story-1",
-"type": "employer",
-"company": "Global Tech Solutions",
-"title": "Scaling a Tech Team Under Pressure",
-"challenge": "A fast-growing technology firm needed to hire 15 specialised software engineers within 45 days to meet a critical product launch deadline.",
-"approach": "We activated a targeted search across our technology talent network, combined with proactive outreach to passive candidates with the specific stack requirements.",
-"result": "All 15 positions were filled within 38 days. The product launched on schedule, and 13 of the 15 placements remain with the client 18 months later.",
-"metric": "15 hires in 38 days",
-"industry": "IT & Technology"
-},
-{
-"id": "story-2",
-"type": "employer",
-"company": "National Construction Group",
-"title": "Specialist Talent for a Major Infrastructure Project",
-"challenge": "A construction leader required 30 specialist engineers and project managers for a major infrastructure project within 60 days.",
-"approach": "We deployed a dedicated team using executive search and specialist network activation across multiple engineering disciplines.",
-"result": "30 specialist professionals placed within the agreed timeline. The project commenced on schedule with a full specialist team.",
-"metric": "30 placements in 60 days",
-"industry": "Construction"
-},
-{
-"id": "story-3",
-"photo": "/images/success-stories/avatars/story-3.jpg",
-"type": "candidate",
-"name": "Alex Morgan",
-"title": "From Job Seeker to Engineering Lead",
-"previous": "A mid-level civil engineer who had been job-seeking for four months without success, struggling to stand out in a competitive market.",
-"support": "We provided CV optimisation, interview coaching, and directly introduced Alex to three clients within our network who matched his profile.",
-"result": "Alex secured a Senior Engineering Lead role at a leading construction firm, with a 35% salary increase compared to his previous position.",
-"metric": "35% salary increase",
-"industry": "Engineering"
-},
-{
-"id": "story-4",
-"type": "employer",
-"company": "TransEuro Logistics Sp. z o.o.",
-"title": "Rapid Deployment of 45 Long-Haul Drivers",
-"challenge": "A European logistics carrier faced driver shortages across international routes ahead of peak transport season.",
-"approach": "SLEDMC Academy pre-screened and certified Category C/CE drivers with Code 95 and digital tachograph training in Colombo.",
-"result": "45 certified drivers successfully deployed to Poland and Germany with zero visa compliance delays.",
-"metric": "45 Drivers Deployed",
-"industry": "Transport & Logistics"
-},
-{
-"id": "story-5",
-"type": "candidate",
-"name": "Dinesh Ranasinghe",
-"title": "Professional HGV Driver to European Fleet Specialist",
-"previous": "Heavy vehicle driver in Sri Lanka seeking structured European employment with legal visa sponsorship.",
-"support": "Full Code 95 pathway, European highway regulations preparation, and English language training at SLEDMC Academy.",
-"result": "Secured permanent European transport contract with accommodation assistance and comprehensive medical insurance.",
-"metric": "100% Legal Work Permit",
-"industry": "Heavy Transport"
-},
-{
-"id": "story-6",
-"type": "employer",
-"company": "Alpine Hospitality Resort Group",
-"title": "Staffing Luxury Kitchens & Front-of-House",
-"challenge": "High-end resort chain in Central Europe needed 25 culinary and hospitality staff within 6 weeks.",
-"approach": "Specialist trade testing, European food safety hygiene protocols, and conversational hospitality language immersion.",
-"result": "All 25 candidates placed with 96% first-year retention and excellent employer ratings.",
-"metric": "96% Retention Rate",
-"industry": "Hospitality & Culinary"
-}
+  {
+    "id": "story-1",
+    "type": "employer",
+    "company": "Global Tech Solutions",
+    "title": "Scaling a Tech Team Under Pressure",
+    "challenge": "A fast-growing technology firm needed to hire 15 specialised software engineers within 45 days to meet a critical product launch deadline.",
+    "approach": "We activated a targeted search across our technology talent network, combined with proactive outreach to passive candidates with the specific stack requirements.",
+    "result": "All 15 positions were filled within 38 days. The product launched on schedule, and 13 of the 15 placements remain with the client 18 months later.",
+    "metric": "15 hires in 38 days",
+    "industry": "IT & Technology"
+  },
+  {
+    "id": "story-2",
+    "type": "employer",
+    "company": "National Construction Group",
+    "title": "Specialist Talent for a Major Infrastructure Project",
+    "challenge": "A construction leader required 30 specialist engineers and project managers for a major infrastructure project within 60 days.",
+    "approach": "We deployed a dedicated team using executive search and specialist network activation across multiple engineering disciplines.",
+    "result": "30 specialist professionals placed within the agreed timeline. The project commenced on schedule with a full specialist team.",
+    "metric": "30 placements in 60 days",
+    "industry": "Construction"
+  },
+  {
+    "id": "story-3",
+    "photo": "/images/success-stories/avatars/story-3.jpg",
+    "type": "candidate",
+    "name": "Alex Morgan",
+    "title": "From Job Seeker to Engineering Lead",
+    "previous": "A mid-level civil engineer who had been job-seeking for four months without success, struggling to stand out in a competitive market.",
+    "support": "We provided CV optimisation, interview coaching, and directly introduced Alex to three clients within our network who matched his profile.",
+    "result": "Alex secured a Senior Engineering Lead role at a leading construction firm, with a 35% salary increase compared to his previous position.",
+    "metric": "35% salary increase",
+    "industry": "Engineering"
+  },
+  {
+    "id": "story-4",
+    "type": "employer",
+    "company": "TransEuro Logistics Sp. z o.o.",
+    "title": "Rapid Deployment of 45 Long-Haul Drivers",
+    "challenge": "A European logistics carrier faced driver shortages across international routes ahead of peak transport season.",
+    "approach": "SLEDMC Academy pre-screened and certified Category C/CE drivers with Code 95 and digital tachograph training in Colombo.",
+    "result": "45 certified drivers successfully deployed to Poland and Germany with zero visa compliance delays.",
+    "metric": "45 Drivers Deployed",
+    "industry": "Transport & Logistics"
+  },
+  {
+    "id": "story-5",
+    "type": "candidate",
+    "name": "Dinesh Ranasinghe",
+    "title": "Professional HGV Driver to European Fleet Specialist",
+    "previous": "Heavy vehicle driver in Sri Lanka seeking structured European employment with legal visa sponsorship.",
+    "support": "Full Code 95 pathway, European highway regulations preparation, and English language training at SLEDMC Academy.",
+    "result": "Secured permanent European transport contract with accommodation assistance and comprehensive medical insurance.",
+    "metric": "100% Legal Work Permit",
+    "industry": "Heavy Transport"
+  },
+  {
+    "id": "story-6",
+    "type": "employer",
+    "company": "Alpine Hospitality Resort Group",
+    "title": "Staffing Luxury Kitchens & Front-of-House",
+    "challenge": "High-end resort chain in Central Europe needed 25 culinary and hospitality staff within 6 weeks.",
+    "approach": "Specialist trade testing, European food safety hygiene protocols, and conversational hospitality language immersion.",
+    "result": "All 25 candidates placed with 96% first-year retention and excellent employer ratings.",
+    "metric": "96% Retention Rate",
+    "industry": "Hospitality & Culinary"
+  }
 ]
