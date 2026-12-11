@@ -1,19 +1,19 @@
 {
   "ariaLabel": "Hero",
-  "eyebrow": "SPECIALIST RECRUITMENT AGENCY",
+  "eyebrow": "SRI LANKA EUROPEAN SKILLS DEVELOPMENT & MOBILITY CENTRE",
   "headline": {
     "before": "Connecting ",
-    "highlight": "Elite Talent",
-    "after": " With Visionary Organizations."
+    "highlight": "elite talent",
+    "after": " with visionary organizations."
   },
   "ctas": [
     {
-      "label": "Candidates",
+      "label": "For Candidates",
       "href": "/candidates",
       "variant": "primary"
     },
     {
-      "label": "Partners (Employers)",
+      "label": "For Companies",
       "href": "/clients",
       "variant": "primary"
     }
