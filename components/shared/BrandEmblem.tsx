@@ -2,7 +2,6 @@
 import nav from "@/data/site/navigation.json";
 import styles from "./BrandEmblem.module.css";
 
-/* Kept in code, not in navigation.json, so the hourly Notion CMS sync cannot drop it. */
 const DARK_SRC = "/logo-dark.png";
 
 interface BrandEmblemProps {

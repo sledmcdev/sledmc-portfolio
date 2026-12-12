@@ -1,9 +1,10 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import { motion } from "framer-motion";
-import PlaceholderImage from "@/components/shared/PlaceholderImage";
-import Marquee from "@/components/shared/Marquee";
 import content from "@/data/pages/home/trusted-by.json";
 import styles from "./TrustedBy.module.css";
+
+const logos = content.logos;
 
 export default function TrustedBy() {
   return (
@@ -17,19 +18,22 @@ export default function TrustedBy() {
         >
           {content.label}
         </motion.p>
+
+        <ul className={styles.row}>
+          {logos.map((logo, i) => (
+            <motion.li
+              key={logo.name}
+              className={styles.logoItem}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: i * 0.1 }}
+            >
+              <img src={logo.src} alt={logo.name} title={logo.name} className={styles.logoImg} loading="lazy" />
+            </motion.li>
+          ))}
+        </ul>
       </div>
-      <Marquee duration={35} gap={24}>
-        {content.logos.map((logo) => (
-          <div key={logo} className={styles.logoItem}>
-            <PlaceholderImage
-              label={logo}
-              width={140}
-              height={48}
-              style={{ border: "none", background: "transparent", padding: 0, gap: 6 }}
-            />
-          </div>
-        ))}
-      </Marquee>
     </section>
   );
 }

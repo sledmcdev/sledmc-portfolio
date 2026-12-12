@@ -4,32 +4,12 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import LionMotif from "@/components/shared/LionMotif";
-import { COMPANY } from "@/lib/data";
 import heroJson from "@/data/pages/home/hero.json";
 import styles from "./HeroSection.module.css";
 
-/* hero.json is also edited in Notion and synced hourly. Accept both the current shape
-   (headline as segments, tagline/description/footnote) and the older one
-   (headline before/highlight/after), so a sync can never break the build. */
 type HeadlinePart = { text: string; highlight?: boolean };
-type HeroContent = {
-  ariaLabel: string;
-  eyebrow: string;
-  headline: HeadlinePart[] | { before: string; highlight: string; after: string };
-  tagline?: string;
-  description?: string;
-  footnote?: string;
-  ctas: { label: string; href: string; variant?: string }[];
-  image: string;
-};
-const content = heroJson as HeroContent;
-const headlineParts: HeadlinePart[] = Array.isArray(content.headline)
-  ? content.headline
-  : [
-      { text: content.headline.before },
-      { text: content.headline.highlight, highlight: true },
-      { text: content.headline.after },
-    ];
+const content = heroJson;
+const headlineParts: HeadlinePart[] = content.headline;
 
 export default function HeroSection() {
   return (
@@ -81,8 +61,8 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className={styles.copy}
           >
-            {content.tagline && <p className={styles.tagline}>{content.tagline}</p>}
-            <p className={styles.subheadline}>{content.description ?? COMPANY.shortDescription}</p>
+            <p className={styles.tagline}>{content.tagline}</p>
+            <p className={styles.subheadline}>{content.description}</p>
           </motion.div>
 
           {/* Dual CTA: Candidates / Partners on the Left */}
@@ -104,16 +84,14 @@ export default function HeroSection() {
             ))}
           </motion.div>
 
-          {content.footnote && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.55 }}
-              className={styles.footnote}
-            >
-              {content.footnote}
-            </motion.p>
-          )}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+            className={styles.footnote}
+          >
+            {content.footnote}
+          </motion.p>
         </div>
       </div>
     </section>

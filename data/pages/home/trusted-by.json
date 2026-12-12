@@ -1,13 +1,17 @@
 {
   "label": "Trusted by leading organisations",
   "logos": [
-    "Client Logo 1",
-    "Client Logo 2",
-    "Client Logo 3",
-    "Client Logo 4",
-    "Client Logo 5",
-    "Client Logo 6",
-    "Client Logo 7",
-    "Client Logo 8"
+    {
+      "name": "ZM Group",
+      "src": "/images/clients/logos/zm-group.png"
+    },
+    {
+      "name": "Roman Trucks – Trasporti Italiani",
+      "src": "/images/clients/logos/roman-trucks.png"
+    },
+    {
+      "name": "NCTR – Nuova Cooperativa Trasporti Romani",
+      "src": "/images/clients/logos/nctr.png"
+    }
   ]
 }
