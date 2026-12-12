@@ -7,6 +7,7 @@ import ThemeToggle from "@/components/theme/ThemeToggle";
 import nav from "@/data/site/navigation.json";
 import styles from "./Header.module.css";
 import BrandWordmark from "@/components/shared/BrandWordmark";
+import BrandEmblem from "@/components/shared/BrandEmblem";
 import { COMPANY } from "@/lib/data";
 
 type NavItem = {
@@ -101,8 +102,7 @@ export default function Header() {
 
         <div className={`container ${styles.shell}`}>
           <Link href="/" className={styles.badge} onClick={closeAll} aria-label={nav.logo.title}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={nav.logo.src} alt={nav.logo.alt} className={styles.badgeImg} />
+            <BrandEmblem className={styles.badgeImg} />
           </Link>
 
           <div className={styles.topBar} aria-label={nav.a11y.contactBar}>

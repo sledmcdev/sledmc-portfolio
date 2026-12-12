@@ -3,6 +3,7 @@ import { MapPin, Phone, Mail, Linkedin, Facebook, Instagram, Youtube, ArrowUpRig
 import { COMPANY } from "@/lib/data";
 import footer from "@/data/site/footer.json";
 import nav from "@/data/site/navigation.json";
+import BrandEmblem from "@/components/shared/BrandEmblem";
 import LionMotif from "@/components/shared/LionMotif";
 import styles from "./Footer.module.css";
 import BrandWordmark from "@/components/shared/BrandWordmark";
@@ -58,8 +59,7 @@ export default function Footer() {
             <div className={styles.brandCol}>
               <Link href="/" className={styles.logo}>
                 <div className={styles.logoWrapper}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={nav.logo.src} alt={nav.logo.alt} className={styles.logoImg} />
+                  <BrandEmblem className={styles.logoImg} />
                 </div>
                 <div className={styles.logoText}>
                   <BrandWordmark alt={nav.logo.title} className={styles.wordmark} />

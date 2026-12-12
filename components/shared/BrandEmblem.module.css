@@ -1,0 +1,11 @@
+.onDark {
+  display: none !important;
+}
+
+:global([data-theme="dark"]) .onLight {
+  display: none !important;
+}
+
+:global([data-theme="dark"]) .onDark {
+  display: block !important;
+}
