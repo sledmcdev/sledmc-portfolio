@@ -7,6 +7,7 @@ import ThemeToggle from "@/components/theme/ThemeToggle";
 import nav from "@/data/site/navigation.json";
 import styles from "./Header.module.css";
 import BrandWordmark from "@/components/shared/BrandWordmark";
+import BrandEmblem from "@/components/shared/BrandEmblem";
 import { COMPANY } from "@/lib/data";
 
 type NavItem = {
@@ -15,7 +16,8 @@ type NavItem = {
   children?: { label: string; href: string }[];
 };
 
-const NAV_ITEMS: NavItem[] = nav.items;
+// Insights is hidden for now — delete the .filter(...) to bring it back.
+const NAV_ITEMS: NavItem[] = nav.items.filter((item) => item.href !== "/insights");
 const CLOSE_DELAY = 180;
 const SOCIALS = [
   { key: "facebook", label: "Facebook", Icon: Facebook },
@@ -100,8 +102,7 @@ export default function Header() {
 
         <div className={`container ${styles.shell}`}>
           <Link href="/" className={styles.badge} onClick={closeAll} aria-label={nav.logo.title}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={nav.logo.src} alt={nav.logo.alt} className={styles.badgeImg} />
+            <BrandEmblem className={styles.badgeImg} />
           </Link>
 
           <div className={styles.topBar} aria-label={nav.a11y.contactBar}>
@@ -130,7 +131,6 @@ export default function Header() {
           <div className={styles.inner}>
           <Link href="/" className={styles.logo} onClick={closeAll}>
             <BrandWordmark alt={nav.logo.title} className={styles.textLogoImg} />
-            <span className={styles.logoTagline}>{nav.logo.tagline}</span>
           </Link>
 
           <nav className={styles.desktopNav} aria-label={nav.a11y.mainNav}>

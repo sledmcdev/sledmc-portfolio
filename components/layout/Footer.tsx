@@ -3,6 +3,7 @@ import { MapPin, Phone, Mail, Linkedin, Facebook, Instagram, Youtube, ArrowUpRig
 import { COMPANY } from "@/lib/data";
 import footer from "@/data/site/footer.json";
 import nav from "@/data/site/navigation.json";
+import BrandEmblem from "@/components/shared/BrandEmblem";
 import LionMotif from "@/components/shared/LionMotif";
 import styles from "./Footer.module.css";
 import BrandWordmark from "@/components/shared/BrandWordmark";
@@ -58,8 +59,7 @@ export default function Footer() {
             <div className={styles.brandCol}>
               <Link href="/" className={styles.logo}>
                 <div className={styles.logoWrapper}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={nav.logo.src} alt={nav.logo.alt} className={styles.logoImg} />
+                  <BrandEmblem className={styles.logoImg} />
                 </div>
                 <div className={styles.logoText}>
                   <BrandWordmark alt={nav.logo.title} className={styles.wordmark} />
@@ -99,7 +99,8 @@ export default function Footer() {
               <div key={col.title} className={styles.linkCol}>
                 <h3 className={styles.colTitle}>{col.title}</h3>
                 <ul className={styles.linkList}>
-                  {col.links.map((l) => (
+                  {/* Insights is hidden for now — delete the .filter(...) to bring it back. */}
+                  {col.links.filter((l) => l.href !== "/insights").map((l) => (
                     <li key={l.label}>
                       <Link href={l.href} className={styles.footerLink}>{l.label}</Link>
                     </li>

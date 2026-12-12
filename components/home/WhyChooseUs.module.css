@@ -450,6 +450,18 @@
   text-shadow: 0 2px 8px rgba(0, 12, 42, 0.75);
 }
 
+/* One-line summary under the title, in brand gold */
+.itemSummary {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f2b93b;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  max-width: 66%;
+  text-align: left;
+  text-shadow: 0 2px 8px rgba(0, 10, 35, 0.95);
+}
+
 .itemDesc {
   font-size: 0.88rem;
   font-weight: 450;
@@ -664,6 +676,11 @@
 
   .itemTitle {
     font-size: 0.96rem;
+  }
+
+  .itemSummary {
+    font-size: 0.78rem;
+    max-width: 72%;
   }
 
   .itemDesc {

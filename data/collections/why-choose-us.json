@@ -1,32 +1,38 @@
 [
   {
-    "title": "Industry Expertise",
-    "description": "Deep sector knowledge across 20+ industries, enabling us to understand technical requirements and cultural fit.",
-    "icon": "Award"
+    "title": "Professional Development",
+    "summary": "Developing skills for long-term career growth.",
+    "description": "Supporting continuous learning, skills development and career growth to prepare candidates for European employment.",
+    "icon": "TrendingUp"
   },
   {
-    "title": "Extensive Candidate Network",
-    "description": "Access to a curated network of active and passive candidates built over years of relationship investment.",
-    "icon": "Network"
+    "title": "Industry Knowledge",
+    "summary": "Understanding European industry requirements.",
+    "description": "Understanding European industry needs, employer expectations and the professional standards required in today's workplace.",
+    "icon": "Factory"
   },
   {
-    "title": "Personalised Recruitment",
-    "description": "No template solutions. Every mandate is handled with bespoke strategy tailored to your specific needs.",
+    "title": "Candidate Screening",
+    "summary": "Identifying qualified and suitable candidates.",
+    "description": "Identifying and evaluating candidates based on their qualifications, experience, skills and suitability for specific roles.",
     "icon": "UserCheck"
   },
   {
-    "title": "Quality Screening",
-    "description": "Rigorous multi-stage screening ensures only the most suitable candidates reach your interview stage.",
+    "title": "Responsible Mobility",
+    "summary": "Promoting transparent and responsible employment pathways.",
+    "description": "Promoting transparent recruitment practices, proper documentation and responsible pathways to international employment.",
     "icon": "ShieldCheck"
   },
   {
-    "title": "Fast Turnaround",
-    "description": "Efficient processes and a ready talent pool allow us to deliver quality candidates within agreed timelines.",
-    "icon": "Zap"
+    "title": "Qualification Pathways",
+    "summary": "Connecting candidates with relevant training and certifications.",
+    "description": "Guiding candidates towards relevant professional training, certifications and recognised qualifications through appropriate institutions.",
+    "icon": "GraduationCap"
   },
   {
-    "title": "Long-Term Partnerships",
-    "description": "We invest in lasting relationships with both clients and candidates, not just single transactions.",
+    "title": "European Partnerships",
+    "summary": "Connecting talent with employers and professional networks.",
+    "description": "Building strong relationships with European employers, training institutions and professional networks to create meaningful opportunities.",
     "icon": "Handshake"
   }
 ]

@@ -175,6 +175,11 @@
   flex-shrink: 0;
 }
 
+/* Dark theme: the light emblem sits straight on the navy, no white tile */
+:global([data-theme="dark"]) .logoWrapper {
+  background: transparent;
+}
+
 .logoImg {
   width: 100%;
   height: 100%;
