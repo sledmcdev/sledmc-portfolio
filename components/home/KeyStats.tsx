@@ -25,8 +25,10 @@ function useCountUp(end: number, duration: number = 2000, start: boolean = false
 }
 
 function StatItem({ stat, index, inView }: { stat: typeof STATS[0]; index: number; inView: boolean }) {
-  const numericPart = parseInt(stat.value.replace(/\D/g, ""));
-  const count = useCountUp(numericPart, 2000, inView);
+  // "350+" counts up to 350 then shows "+"; a value with no digits (e.g. "EU") is shown as-is.
+  const digits = stat.value.replace(/\D/g, "");
+  const isNumeric = digits.length > 0;
+  const count = useCountUp(isNumeric ? parseInt(digits, 10) : 0, 2000, inView);
   const suffix = stat.value.replace(/[0-9]/g, "");
 
   return (
@@ -38,9 +40,10 @@ function StatItem({ stat, index, inView }: { stat: typeof STATS[0]; index: numbe
       className={styles.statCard}
     >
       <div className={styles.statValue}>
-        {inView ? count : 0}{suffix}
+        {isNumeric ? <>{inView ? count : 0}{suffix}</> : stat.value}
       </div>
       <div className={styles.statLabel}>{stat.label}</div>
+      <p className={styles.statDesc}>{stat.description}</p>
     </motion.div>
   );
 }
