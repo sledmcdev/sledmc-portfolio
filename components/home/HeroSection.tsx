@@ -5,8 +5,31 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import LionMotif from "@/components/shared/LionMotif";
 import { COMPANY } from "@/lib/data";
-import content from "@/data/pages/home/hero.json";
+import heroJson from "@/data/pages/home/hero.json";
 import styles from "./HeroSection.module.css";
+
+/* hero.json is also edited in Notion and synced hourly. Accept both the current shape
+   (headline as segments, tagline/description/footnote) and the older one
+   (headline before/highlight/after), so a sync can never break the build. */
+type HeadlinePart = { text: string; highlight?: boolean };
+type HeroContent = {
+  ariaLabel: string;
+  eyebrow: string;
+  headline: HeadlinePart[] | { before: string; highlight: string; after: string };
+  tagline?: string;
+  description?: string;
+  footnote?: string;
+  ctas: { label: string; href: string; variant?: string }[];
+  image: string;
+};
+const content = heroJson as HeroContent;
+const headlineParts: HeadlinePart[] = Array.isArray(content.headline)
+  ? content.headline
+  : [
+      { text: content.headline.before },
+      { text: content.headline.highlight, highlight: true },
+      { text: content.headline.after },
+    ];
 
 export default function HeroSection() {
   return (
@@ -43,19 +66,24 @@ export default function HeroSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
             className={styles.headline}
           >
-            {content.headline.before}
-            <span style={{ color: "#d99b26" }}>{content.headline.highlight}</span>
-            {content.headline.after}
+            {headlineParts.map((part, i) =>
+              part.highlight ? (
+                <span key={i} className={styles.highlight}>{part.text}</span>
+              ) : (
+                <span key={i}>{part.text}</span>
+              )
+            )}
           </motion.h1>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className={styles.subheadline}
+            className={styles.copy}
           >
-            {COMPANY.shortDescription}
-          </motion.p>
+            {content.tagline && <p className={styles.tagline}>{content.tagline}</p>}
+            <p className={styles.subheadline}>{content.description ?? COMPANY.shortDescription}</p>
+          </motion.div>
 
           {/* Dual CTA: Candidates / Partners on the Left */}
           <motion.div
@@ -68,13 +96,24 @@ export default function HeroSection() {
               <Link
                 key={cta.href}
                 href={cta.href}
-                className={styles.mainCtaBtn}
+                className={`${styles.mainCtaBtn} ${cta.variant === "navy" ? styles.ctaNavy : ""}`}
               >
                 <span>{cta.label}</span>
                 <ArrowUpRight size={18} />
               </Link>
             ))}
           </motion.div>
+
+          {content.footnote && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.55 }}
+              className={styles.footnote}
+            >
+              {content.footnote}
+            </motion.p>
+          )}
         </div>
       </div>
     </section>

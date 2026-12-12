@@ -1,23 +1,43 @@
 {
   "ariaLabel": "Hero",
-  "eyebrow": "SPECIALIST RECRUITMENT AGENCY",
-  "headline": {
-    "before": "Connecting ",
-    "highlight": "Elite Talent",
-    "after": " With Visionary Organizations."
-  },
-  "ctas": [
+  "eyebrow": "SRI LANKA • EUROPE • PROFESSIONAL MOBILITY",
+  "headline": [
     {
-      "label": "Candidates",
-      "href": "/candidates",
-      "variant": "primary"
+      "text": "Connecting ",
+      "highlight": false
     },
     {
-      "label": "Partners (Employers)",
-      "href": "/clients",
-      "variant": "primary"
+      "text": "Sri Lankan Skills",
+      "highlight": true
+    },
+    {
+      "text": " with ",
+      "highlight": false
+    },
+    {
+      "text": "European",
+      "highlight": true
+    },
+    {
+      "text": " Opportunities.",
+      "highlight": false
     }
   ],
+  "tagline": "Building Careers. Supporting Industries. Creating Opportunities.",
+  "description": "SLEDMC connects skilled Sri Lankan talent with European employers through professional development, candidate screening, training pathways and responsible workforce mobility.",
+  "ctas": [
+    {
+      "label": "Explore Opportunities",
+      "href": "/candidates",
+      "variant": "navy"
+    },
+    {
+      "label": "Partner With Us",
+      "href": "/clients",
+      "variant": "gold"
+    }
+  ],
+  "footnote": "RECRUIT. TRAIN. CERTIFY. EMPLOY.",
   "quickStats": [
     {
       "value": "15+",

@@ -3,10 +3,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
-  Network,
+  TrendingUp,
+  Factory,
   UserCheck,
   ShieldCheck,
-  Zap,
+  GraduationCap,
   Handshake,
   X,
 } from "lucide-react";
@@ -17,10 +18,11 @@ import styles from "./WhyChooseUs.module.css";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Award,
-  Network,
+  TrendingUp,
+  Factory,
   UserCheck,
   ShieldCheck,
-  Zap,
+  GraduationCap,
   Handshake,
 };
 
@@ -345,6 +347,12 @@ export default function WhyChooseUs() {
                             {activeItem.title}
                           </h3>
                         </div>
+
+                        {(activeItem as { summary?: string }).summary && (
+                          <p className={styles.itemSummary}>
+                            {(activeItem as { summary?: string }).summary}
+                          </p>
+                        )}
 
                         <p className={styles.itemDesc}>
                           {activeItem.description}

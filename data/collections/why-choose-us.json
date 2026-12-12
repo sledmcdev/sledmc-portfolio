@@ -1,31 +1,37 @@
 [
   {
-    "title": " Professional Development",
+    "title": "Professional Development",
+    "summary": "Developing skills for long-term career growth.",
     "description": "Supporting continuous learning, skills development and career growth to prepare candidates for European employment.",
-    "icon": "Award"
+    "icon": "TrendingUp"
   },
   {
     "title": "Industry Knowledge",
+    "summary": "Understanding European industry requirements.",
     "description": "Understanding European industry needs, employer expectations and the professional standards required in today's workplace.",
-    "icon": "Network"
+    "icon": "Factory"
   },
   {
     "title": "Candidate Screening",
+    "summary": "Identifying qualified and suitable candidates.",
     "description": "Identifying and evaluating candidates based on their qualifications, experience, skills and suitability for specific roles.",
     "icon": "UserCheck"
   },
   {
     "title": "Responsible Mobility",
+    "summary": "Promoting transparent and responsible employment pathways.",
     "description": "Promoting transparent recruitment practices, proper documentation and responsible pathways to international employment.",
     "icon": "ShieldCheck"
   },
   {
-    "title": " Qualification Pathways",
+    "title": "Qualification Pathways",
+    "summary": "Connecting candidates with relevant training and certifications.",
     "description": "Guiding candidates towards relevant professional training, certifications and recognised qualifications through appropriate institutions.",
-    "icon": "Zap"
+    "icon": "GraduationCap"
   },
   {
-    "title": " European Partnerships",
+    "title": "European Partnerships",
+    "summary": "Connecting talent with employers and professional networks.",
     "description": "Building strong relationships with European employers, training institutions and professional networks to create meaningful opportunities.",
     "icon": "Handshake"
   }
