@@ -99,7 +99,8 @@ export default function Footer() {
               <div key={col.title} className={styles.linkCol}>
                 <h3 className={styles.colTitle}>{col.title}</h3>
                 <ul className={styles.linkList}>
-                  {col.links.map((l) => (
+                  {/* Insights is hidden for now — delete the .filter(...) to bring it back. */}
+                  {col.links.filter((l) => l.href !== "/insights").map((l) => (
                     <li key={l.label}>
                       <Link href={l.href} className={styles.footerLink}>{l.label}</Link>
                     </li>

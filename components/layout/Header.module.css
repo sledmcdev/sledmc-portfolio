@@ -156,15 +156,6 @@
   height: 34px;
 }
 
-.logoTagline {
-  max-width: 200px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--heading-color);
-}
-
 /* Curved lower edge + gold swoosh (decorative, sits over the page top) */
 .wave {
   position: absolute;
@@ -466,7 +457,6 @@
   .navLink::after { left: 8px; right: 8px; }
   .hasDropdown .navLink::after { right: 25px; }
   .textLogoImg { height: 30px; }
-  .logoTagline { font-size: 0.625rem; max-width: 170px; }
   .ctaGroup { gap: 8px; }
   .ctaBtn { padding: 10px 18px !important; font-size: 0.8125rem !important; }
 }
@@ -491,15 +481,10 @@
   .topBg { left: calc(var(--gutter) + var(--badge) + 48px); }
   .topBar { padding-left: 44px; font-size: 0.75rem; }
   .textLogoImg { height: 26px; }
-  .logoTagline { font-size: 0.5625rem; max-width: 160px; }
   .wave { height: 28px; }
 }
 
 @media (max-width: 600px) {
   .hideXs { display: none; }
   .socials { gap: 4px; }
-}
-
-@media (max-width: 420px) {
-  .logoTagline { display: none; }
 }
