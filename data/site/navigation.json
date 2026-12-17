@@ -90,10 +90,6 @@
       ]
     },
     {
-      "label": "Industries",
-      "href": "/industries"
-    },
-    {
       "label": "Insights",
       "href": "/insights",
       "children": [

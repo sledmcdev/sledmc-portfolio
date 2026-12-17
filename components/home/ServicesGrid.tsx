@@ -4,12 +4,15 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  Globe,
+  UserCheck,
+  GraduationCap,
+  Award,
+  Handshake,
+  FileCheck,
   Users,
   Briefcase,
-  Clock,
-  Code,
   Target,
-  Globe,
   TrendingUp,
   Building,
   ChevronLeft,
@@ -23,28 +26,48 @@ import content from "@/data/pages/home/services.json";
 import styles from "./ServicesGrid.module.css";
 
 const AUTO_PLAY_INTERVAL = 10000;
-const CARD_GAP = 24; 
+const CARD_GAP = 24;
 
 const ICON_MAP: Record<string, LucideIcon> = {
+  Globe,
+  UserCheck,
+  GraduationCap,
+  Award,
+  Handshake,
+  FileCheck,
+  // Fallbacks
   Users,
   Briefcase,
-  Clock,
-  Code,
   Target,
-  Globe,
   TrendingUp,
   Building,
 };
 
 const SERVICE_IMAGES = [
-  { src: "/images/services/permanent-recruitment.jpeg", alt: "Permanent Recruitment" },
-  { src: "/images/services/executive-search.jpeg", alt: "Executive Search" },
-  { src: "/images/services/contract-staffing.jpeg", alt: "Contract Staffing" },
-  { src: "/images/services/technical-recruitment.jpeg", alt: "Technical Recruitment" },
-  { src: "/images/services/talent-acquisition.jpeg", alt: "Talent Acquisition" },
-  { src: "/images/services/international-recruitment.jpeg", alt: "International Recruitment" },
-  { src: "/images/services/hr-consulting.jpeg", alt: "HR Consulting" },
-  { src: "/images/services/recruitment-process-outsourcing.jpeg", alt: "Recruitment Process Outsourcing" },
+  {
+    src: "/images/services/international-talent-sourcing.webp",
+    alt: "International Talent Sourcing",
+  },
+  {
+    src: "/images/services/candidate-screening-assessment.webp",
+    alt: "Candidate Screening & Assessment",
+  },
+  {
+    src: "/images/services/professional-training-development.webp",
+    alt: "Professional Training & Development",
+  },
+  {
+    src: "/images/services/qualification-pathways.webp",
+    alt: "Qualification Pathways",
+  },
+  {
+    src: "/images/services/european-employer-partnerships.webp",
+    alt: "European Employer Partnerships",
+  },
+  {
+    src: "/images/services/mobility-documentation-support.webp",
+    alt: "Mobility & Documentation Support",
+  },
 ] as const;
 
 export default function ServicesGrid() {

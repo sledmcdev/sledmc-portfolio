@@ -16,11 +16,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <TrustedBy />
+       <KeyStats />
+     
       <WhyChooseUs />
       {/* <CompanyIntro />
       <FounderVision /> */}
-      <KeyStats />
+      <TrustedBy />
       <ServicesGrid />
       {/* <IndustriesGrid /> */}
       <ApproachTimeline />

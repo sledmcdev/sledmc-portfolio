@@ -1,11 +1,11 @@
 {
-  "ctaBand": {
-    "eyebrow": "TRANSFORM YOUR TEAM",
-    "title": "Start Your European Journey Today",
-    "subtitle": "Take the first step towards a brighter future with SLEDMC",
+ "ctaBand": {
+    "eyebrow": "CONNECT WITH SLEDMC",
+    "title": "Let's Create New Opportunities Together.",
+    "subtitle": "Connecting skilled talent with European employers through professional development and responsible workforce mobility.",
     "buttons": [
       {
-        "label": "Register Now",
+        "label": "Contact SLEDMC ↗",
         "href": "/#hero",
         "variant": "primary"
       }

@@ -1,58 +1,44 @@
 [
   {
-    "id": "permanent-recruitment",
-    "title": "Permanent Recruitment",
-    "description": "We identify and place full-time professionals who align with your organisation's culture, goals, and long-term vision.",
-    "icon": "Users",
-    "audience": "both"
-  },
-  {
-    "id": "executive-search",
-    "title": "Executive Search",
-    "description": "Confidential, research-led search for senior leadership and executive-level talent across industries.",
-    "icon": "Briefcase",
-    "audience": "both"
-  },
-  {
-    "id": "contract-staffing",
-    "title": "Contract Staffing",
-    "description": "Flexible contract professionals to support short-term projects, seasonal demands, or specialist requirements.",
-    "icon": "Clock",
-    "audience": "employer"
-  },
-  {
-    "id": "technical-recruitment",
-    "title": "Technical Recruitment",
-    "description": "Specialist sourcing for engineering, IT, and technology roles requiring niche technical skills.",
-    "icon": "Code",
-    "audience": "both"
-  },
-  {
-    "id": "talent-acquisition",
-    "title": "Talent Acquisition",
-    "description": "End-to-end talent acquisition strategy and execution, aligned with your business growth objectives.",
-    "icon": "Target",
-    "audience": "employer"
-  },
-  {
-    "id": "international-recruitment",
-    "title": "International Recruitment",
-    "description": "Cross-border recruitment solutions connecting global talent with organisations seeking international expertise.",
+    "id": "international-talent-sourcing",
+    "title": "International Talent Sourcing",
+    "description": "Identifying skilled Sri Lankan professionals and connecting suitable candidates with European employment opportunities.",
     "icon": "Globe",
     "audience": "both"
   },
   {
-    "id": "hr-consulting",
-    "title": "HR Consulting",
-    "description": "Strategic human resources advisory to help organisations build stronger, more effective people processes.",
+    "id": "candidate-screening-assessment",
+    "title": "Candidate Screening & Assessment",
+    "description": "Evaluating professional experience, qualifications, skills and suitability against employer requirements.",
+    "icon": "Target",
+    "audience": "both"
+  },
+  {
+    "id": "professional-training-development",
+    "title": "Professional Training & Development",
+    "description": "Supporting candidates through industry-specific training, language preparation and professional development.",
     "icon": "TrendingUp",
+    "audience": "candidate"
+  },
+  {
+    "id": "qualification-pathways",
+    "title": "Qualification Pathways",
+    "description": "Guiding candidates towards relevant professional certifications and recognised qualifications through authorised training institutions.",
+    "icon": "Briefcase",
+    "audience": "candidate"
+  },
+  {
+    "id": "european-employer-partnerships",
+    "title": "European Employer Partnerships",
+    "description": "Building relationships with transport companies, logistics operators and other European employers to understand workforce needs.",
+    "icon": "Building",
     "audience": "employer"
   },
   {
-    "id": "rpo",
-    "title": "Recruitment Process Outsourcing",
-    "description": "Fully managed recruitment delivery as an extension of your internal HR and talent acquisition team.",
-    "icon": "Building",
-    "audience": "employer"
+    "id": "mobility-documentation-support",
+    "title": "Mobility & Documentation Support",
+    "description": "Coordinating documentation guidance and supporting candidates and employers through relevant international employment procedures.",
+    "icon": "Users",
+    "audience": "both"
   }
 ]

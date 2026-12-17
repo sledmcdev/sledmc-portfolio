@@ -5,175 +5,105 @@
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.band {
+.grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  gap: 32px;
   margin-top: 56px;
 }
 
-.award {
+.item {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 16px 12px;
-  cursor: pointer;
+  padding: 12px 10px;
 }
 
-/* Emblem Container */
 .emblemWrapper {
   position: relative;
-  width: 215px;
-  height: 208px;
+  width: 196px;
+  height: 196px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.award:hover .emblemWrapper {
-  transform: translateY(-4px);
+.item:hover .emblemWrapper {
+  transform: translateY(-6px) scale(1.04);
 }
 
-/* Layer 1: Inner Gold Rings */
-.outerCircle {
-  position: relative;
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  border: 2px solid var(--amber, #d49b22);
-  background: color-mix(in srgb, var(--amber, #d49b22) 6%, transparent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  margin-top: -6px;
-}
-
-.innerCircle {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--amber, #d49b22) 65%, transparent);
-}
-
-/* Layer 2: Gold Laurel Wreath */
-.wreathImg {
-  position: absolute;
-  inset: 0;
+.emblemImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
+  transition: filter 0.35s ease;
 }
 
-/* Layer 3: Icon & Year */
-.centerContent {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: -6px;
-  pointer-events: none;
-}
-
-.icon {
-  color: var(--amber, #d49b22);
-}
-
-.year {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.25em;
-  padding-left: 0.25em;
-  color: var(--amber, #d49b22);
-  line-height: 1;
+.item:hover .emblemImg {
+  filter: drop-shadow(0 16px 24px rgba(184, 134, 11, 0.25));
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: 1.23rem;
   font-weight: 800;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--heading-color);
   margin-bottom: 8px;
-  max-width: 210px;
+  max-width: 230px;
   transition: color 0.3s ease;
 }
 
-.award:hover .title {
-  color: var(--amber, #d49b22);
+.item:hover .title {
+  color: var(--amber, #b88414);
 }
 
 .issuer {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--muted-fg);
+  max-width: 250px;
 }
 
 @media (max-width: 1024px) {
-  .band {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 44px 24px;
+    gap: 48px 24px;
   }
 }
 
-/* Mobile View Settings */
 @media (max-width: 560px) {
   .section {
     padding: 64px 0;
   }
 
-  .band {
+  .grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 36px;
     margin-top: 36px;
   }
 
-  .award {
+  .item {
     padding: 8px;
   }
 
   .emblemWrapper {
-    width: 160px;
-    height: 155px;
+    width: 145px;
+    height: 145px;
     margin-bottom: 16px;
-  }
-
-  .outerCircle {
-    width: 88px;
-    height: 88px;
-    border-width: 1.5px;
-    padding: 3.5px;
-    margin-top: -4px;
-  }
-
-  .centerContent {
-    gap: 5px;
-    margin-top: -4px;
-  }
-
-  .icon {
-    width: 24px;
-    height: 24px;
-  }
-
-  .year {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    padding-left: 0.2em;
   }
 
   .title {
     font-size: 1.1rem;
-    margin-bottom: 5px;
-    max-width: 190px;
+    margin-bottom: 6px;
+    max-width: 200px;
   }
 
   .issuer {
