@@ -135,7 +135,7 @@ export default function Footer() {
         <div className="container">
           <div className={styles.bottomInner}>
             <p className={styles.copyright}>
-              © {new Date().getFullYear()} {footer.copyright}
+              © {Math.max(2027, new Date().getFullYear())} {footer.copyright}
             </p>
             <div className={styles.legalLinks}>
               {footer.legalLinks.map((l) => (
