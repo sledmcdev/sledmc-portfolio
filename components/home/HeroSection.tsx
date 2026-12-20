@@ -22,7 +22,18 @@ export default function HeroSection() {
           fill
           priority
           sizes="100vw"
+          className={styles.bgDesktop}
           style={{ objectFit: "cover" }}
+        />
+        {/* Phones: a tall version of the same photo (whole scene at the bottom, extended sky above) */}
+        <Image
+          src={content.imageMobile}
+          alt=""
+          width={1080}
+          height={2340}
+          loading="eager"
+          sizes="100vw"
+          className={styles.bgMobile}
         />
       </div>
       <div className={styles.bgOverlay} aria-hidden="true" />
@@ -31,11 +42,6 @@ export default function HeroSection() {
       <div className={`container ${styles.inner}`}>
         {/* Text Content + Buttons on the Left */}
         <div className={styles.content}>
-          {/* Text group: on phones the whole photo sits behind it (desktop: layout-neutral wrapper) */}
-          <div className={styles.textBlock}>
-          <div className={styles.textPhoto} aria-hidden="true">
-            <Image src={content.image} alt="" width={1748} height={900} sizes="100vw" loading="eager" />
-          </div>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -69,7 +75,6 @@ export default function HeroSection() {
             <p className={styles.tagline}>{content.tagline}</p>
             <p className={styles.subheadline}>{content.description}</p>
           </motion.div>
-          </div>
 
           {/* Dual CTA: Candidates / Partners on the Left */}
           <motion.div
