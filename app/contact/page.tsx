@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, MessageSquare, CheckCircle2 } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageSquare, CheckCircle2, ExternalLink } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
-import PlaceholderImage from "@/components/shared/PlaceholderImage";
 import { COMPANY } from "@/lib/data";
 import hero from "@/data/pages/contact/hero.json";
 import office from "@/data/pages/contact/office-details.json";
@@ -11,12 +10,12 @@ import styles from "./Contact.module.css";
 
 const ICON_MAP: Record<string, React.ElementType> = { Phone, Mail, MapPin, Clock, MessageSquare };
 
-type CompanyField = "address" | "phone" | "email" | "whatsapp" | "hours";
+type CompanyField = "address" | "addressSriLanka" | "phone" | "email" | "whatsapp" | "hours";
 
 function buildHref(link: string | undefined, value: string): string | null {
   switch (link) {
     case "tel":
-      return `tel:${value}`;
+      return `tel:${value.replace(/[^+\d]/g, "")}`;
     case "mailto":
       return `mailto:${value}`;
     case "whatsapp":
@@ -71,9 +70,24 @@ export default function ContactPage() {
                 })}
               </div>
 
-              {/* Map Placeholder */}
+              {/* Italy office map */}
               <div className={styles.mapWrap}>
-                <PlaceholderImage label={office.mapLabel} height={220} style={{ borderRadius: 16 }} />
+                <iframe
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(office.map.query)}&z=16&output=embed`}
+                  title={office.map.title}
+                  className={styles.mapFrame}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.map.query)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.mapLink}
+                >
+                  <ExternalLink size={14} /> {office.map.openLabel}
+                </a>
               </div>
             </div>
 

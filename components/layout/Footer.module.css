@@ -194,30 +194,15 @@
 
 .wordmark {
   height: 30px;
+  align-self: flex-start;
 }
 
 .logoSub {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--amber);
-  letter-spacing: 0.2em;
-}
-
-.tagline {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--amber);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.description {
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--muted-fg);
-  max-width: 320px;
+  max-width: 240px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--heading-color);
 }
 
 .socials {
@@ -243,6 +228,41 @@
   color: var(--on-accent);
   border-color: var(--amber);
   transform: translateY(-2px);
+}
+
+.offices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 80px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Trust seal, pushed to the far right of the contact row */
+.stamp {
+  margin-left: auto;
+  align-self: center;
+}
+
+@media (max-width: 600px) {
+  .stamp {
+    margin: 8px auto 0;
+  }
+}
+
+.officeName {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.officeRole {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--amber);
 }
 
 .contact {

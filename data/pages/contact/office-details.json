@@ -3,8 +3,13 @@
   "items": [
     {
       "icon": "MapPin",
-      "label": "Head Office Address",
+      "label": "Italy Office",
       "field": "address"
+    },
+    {
+      "icon": "MapPin",
+      "label": "Sri Lanka Office",
+      "field": "addressSriLanka"
     },
     {
       "icon": "Phone",
@@ -30,5 +35,9 @@
       "field": "hours"
     }
   ],
-  "mapLabel": "Google Maps Location"
+  "map": {
+    "query": "Via Mario Pettenghi 2, 27100 Pavia PV, Italy",
+    "title": "SLEDMC Italy office location",
+    "openLabel": "Open in Google Maps"
+  }
 }

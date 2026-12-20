@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Linkedin, Facebook, Instagram, Youtube, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, Linkedin, Facebook, Youtube, ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/lib/data";
 import footer from "@/data/site/footer.json";
 import nav from "@/data/site/navigation.json";
 import BrandEmblem from "@/components/shared/BrandEmblem";
 import LionMotif from "@/components/shared/LionMotif";
+import RegisteredStamp from "@/components/shared/RegisteredStamp";
 import styles from "./Footer.module.css";
 import BrandWordmark from "@/components/shared/BrandWordmark";
 
 const SOCIALS = [
   { key: "linkedin", Icon: Linkedin },
   { key: "facebook", Icon: Facebook },
-  { key: "instagram", Icon: Instagram },
   { key: "youtube", Icon: Youtube },
 ] as const;
+const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
 
 export default function Footer() {
   return (
@@ -63,13 +64,12 @@ export default function Footer() {
                 </div>
                 <div className={styles.logoText}>
                   <BrandWordmark alt={nav.logo.title} className={styles.wordmark} />
-                  <div className={styles.logoSub}>{nav.logo.subtitle}</div>
+                  <div className={styles.logoSub}>{nav.logo.tagline}</div>
                 </div>
               </Link>
-              <p className={styles.tagline}>{COMPANY.tagline}</p>
-              <p className={styles.description}>{COMPANY.shortDescription}</p>
               <div className={styles.socials}>
-                {SOCIALS.map(({ key, Icon }) => (
+                {/* A network shows only once its URL is filled in company.json */}
+                {SOCIALS.filter(({ key }) => COMPANY[key]).map(({ key, Icon }) => (
                   <a
                     key={key}
                     href={COMPANY[key]}
@@ -82,17 +82,9 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
-              <div className={styles.contact}>
-                <a href={`tel:${COMPANY.phone}`} className={styles.contactItem}>
-                  <Phone size={14} /> {COMPANY.phone}
-                </a>
-                <a href={`mailto:${COMPANY.email}`} className={styles.contactItem}>
-                  <Mail size={14} /> {COMPANY.email}
-                </a>
-                <div className={styles.contactItem}>
-                  <MapPin size={14} /> {COMPANY.address}
-                </div>
-              </div>
+              <a href={`mailto:${COMPANY.email}`} className={styles.contactItem}>
+                <Mail size={14} /> {COMPANY.email}
+              </a>
             </div>
 
             {footer.columns.map((col) => (
@@ -108,6 +100,32 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* Contact details: Italy and Sri Lanka */}
+          <div className={styles.offices}>
+            {footer.offices.map((office) => (
+              <div key={office.name} className={styles.contact}>
+                <div>
+                  <h3 className={styles.officeName}>{office.name}</h3>
+                  {office.role && <p className={styles.officeRole}>{office.role}</p>}
+                </div>
+                {office.phones.map((phone) => (
+                  <a key={phone} href={telHref(phone)} className={styles.contactItem}>
+                    <Phone size={14} /> {phone}
+                  </a>
+                ))}
+                {office.email && (
+                  <a href={`mailto:${office.email}`} className={styles.contactItem}>
+                    <Mail size={14} /> {office.email}
+                  </a>
+                )}
+                <div className={styles.contactItem}>
+                  <MapPin size={14} /> {office.address}
+                </div>
+              </div>
+            ))}
+            <RegisteredStamp className={styles.stamp} />
           </div>
         </div>
       </div>
