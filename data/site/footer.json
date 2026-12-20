@@ -5,12 +5,26 @@
     "subtitle": "Connecting skilled talent with European employers through professional development and responsible workforce mobility.",
     "buttons": [
       {
-        "label": "Contact SLEDMC ↗",
-        "href": "/#hero",
+        "label": "Contact SLEDMC",
+        "href": "/contact",
         "variant": "primary"
       }
     ]
   },
+  "offices": [
+    {
+      "name": "Gayan Madurapperuma",
+      "role": "Founder & CEO",
+      "email": "ceo@sledmc.com",
+      "phones": ["+39 389 249 1900", "+39 0382 1392424"],
+      "address": "Via Mario Pettenghi 2, Pavia, PV 27100, Italy"
+    },
+    {
+      "name": "SLEDMC Global Pvt Ltd",
+      "phones": ["+94 33 224 9677"],
+      "address": "208/10, Wilimbula, Henegama, 11715, Sri Lanka"
+    }
+  ],
   "columns": [
     {
       "title": "Company",

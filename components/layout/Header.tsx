@@ -120,7 +120,8 @@ export default function Header() {
               </a>
             </div>
             <div className={styles.socials}>
-              {SOCIALS.map(({ key, label, Icon }) => (
+              {/* A network shows only once its URL is filled in company.json */}
+              {SOCIALS.filter(({ key }) => COMPANY[key]).map(({ key, label, Icon }) => (
                 <a key={key} href={COMPANY[key]} target="_blank" rel="noreferrer" aria-label={label} className={styles.socialLink}>
                   <Icon size={15} />
                 </a>
